@@ -1,0 +1,13 @@
+export const APP_CONFIG = {
+  APP_NAME: import.meta.env.VITE_APP_NAME || 'Sistem Informasi Koperasi Maju Bersama',
+  APP_SUBTITLE: import.meta.env.VITE_APP_SUBTITLE || 'Perum CD Bethesda Yogyakarta',
+  APP_VERSION: import.meta.env.VITE_APP_VERSION || '1.0.0-PROTOTYPE',
+  STORAGE_KEY: 'KOPERASI_MAJU_BERSAMA_STORE_V1',
+  INITIAL_CASH_BALANCE: Number(import.meta.env.VITE_INITIAL_CASH_BALANCE) || 25000000,
+  DEFAULT_LOAN_INTEREST_FLAT: Number(import.meta.env.VITE_DEFAULT_LOAN_INTEREST_FLAT) || 1.0,
+  DEFAULT_SEBRAKAN_INTEREST: Number(import.meta.env.VITE_DEFAULT_SEBRAKAN_INTEREST) || 1.5,
+  DEFAULT_ADMIN_FEE_PERCENTAGE: Number(import.meta.env.VITE_DEFAULT_ADMIN_FEE_PERCENTAGE) || 1.0,
+  GOLD_PRICE_PER_GRAM: Number(import.meta.env.VITE_GOLD_PRICE_PER_GRAM) || 1350000,
+  SHU_MODAL_RESERVE_PERCENT: Number(import.meta.env.VITE_SHU_MODAL_RESERVE_PERCENT) || 25,
+  ENABLE_FLOATING_DEMO_TOOLBAR: import.meta.env.VITE_ENABLE_FLOATING_DEMO_TOOLBAR !== 'false',
+} as const;

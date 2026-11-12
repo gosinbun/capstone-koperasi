@@ -1,0 +1,229 @@
+import React, { useEffect, useState } from 'react';
+import { SimpananTransaction } from '../../types';
+import { SlideOverDrawer } from '../../components/layout/SlideOverDrawer';
+import { useAppStore } from '../../store/useAppStore';
+import { StubApiService } from '../../services/stubApiService';
+import { StubCorrectionService } from '../../services/stubCorrectionService';
+import { formatRp, getTodayDateISO } from '../../utils/formatters';
+
+interface SavingsFormDrawerProps {
+  isOpen: boolean;
+  editingTx: SimpananTransaction | null;
+  onClose: () => void;
+}
+
+export const SavingsFormDrawer: React.FC<SavingsFormDrawerProps> = ({
+  isOpen,
+  editingTx,
+  onClose,
+}) => {
+  const anggota = useAppStore((s) => s.anggota);
+  const showToast = useAppStore((s) => s.showToast);
+
+  const activeMembers = anggota.filter((a) => a.status === 'Aktif');
+
+  const [anggotaId, setAnggotaId] = useState<number>(1);
+  const [tanggal, setTanggal] = useState<string>(getTodayDateISO());
+  const [pokok, setPokok] = useState<number>(0);
+  const [wajib, setWajib] = useState<number>(150000);
+  const [sukarela, setSukarela] = useState<number>(500000);
+  const [bunga, setBunga] = useState<number>(10000);
+  const [reason, setReason] = useState<string>('Koreksi nominal sesuai bukti transfer anggota');
+
+  useEffect(() => {
+    if (editingTx) {
+      setAnggotaId(editingTx.anggota_id);
+      setTanggal(editingTx.tanggal_transaksi);
+      setPokok(editingTx.simpanan_pokok);
+      setWajib(editingTx.simpanan_wajib);
+      setSukarela(editingTx.simpanan_sukarela);
+      setBunga(editingTx.bunga_simpanan_sukarela);
+      setReason('Koreksi nominal sesuai bukti transfer anggota');
+    } else {
+      setAnggotaId(activeMembers[0]?.id || 1);
+      setTanggal(getTodayDateISO());
+      setPokok(0);
+      setWajib(150000);
+      setSukarela(500000);
+      setBunga(10000);
+    }
+  }, [editingTx, isOpen]);
+
+  const totalPreview =
+    (Number(pokok) || 0) +
+    (Number(wajib) || 0) +
+    (Number(sukarela) || 0) +
+    (Number(bunga) || 0);
+
+  const handleSave = async () => {
+    if (editingTx) {
+      const res = await StubCorrectionService.koreksiSimpanan({
+        id: editingTx.id,
+        simpanan_pokok: Number(pokok) || 0,
+        simpanan_wajib: Number(wajib) || 0,
+        simpanan_sukarela: Number(sukarela) || 0,
+        bunga_simpanan_sukarela: Number(bunga) || 0,
+        reason,
+      });
+      if (!res.success) {
+        showToast('Koreksi Ditolak', res.message, 'error');
+        return;
+      }
+      showToast('Koreksi Transaksi Tersimpan (US-10)', res.message, 'success');
+      onClose();
+      return;
+    }
+
+    const res = await StubApiService.createSimpanan({
+      anggota_id: Number(anggotaId),
+      tanggal_transaksi: tanggal,
+      simpanan_pokok: Number(pokok) || 0,
+      simpanan_wajib: Number(wajib) || 0,
+      simpanan_sukarela: Number(sukarela) || 0,
+      bunga_simpanan_sukarela: Number(bunga) || 0,
+    });
+    if (!res.success) {
+      showToast('Simpanan Ditolak', res.message, 'error');
+      return;
+    }
+    showToast('Simpanan Tercatat (Single-Entry)', res.message, 'success');
+    onClose();
+  };
+
+  return (
+    <SlideOverDrawer
+      isOpen={isOpen}
+      tag={editingTx ? 'Prosedur Koreksi Transaksi (US-10)' : 'Single-Entry Simpanan'}
+      title={editingTx ? `Koreksi Simpanan: ${editingTx.id}` : 'Catat Setoran Simpanan Anggota'}
+      onClose={onClose}
+      footer={
+        <>
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-4 py-2 rounded-full bg-subtle text-ink text-xs font-bold"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            onClick={handleSave}
+            className="px-6 py-2.5 rounded-full bg-forest hover:bg-forest-hover text-gold text-xs font-bold transition"
+          >
+            {editingTx ? 'Simpan Koreksi & Perbarui Buku Kas' : 'Simpan Transaksi Single-Entry'}
+          </button>
+        </>
+      }
+    >
+      <div className="space-y-4 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label className="font-bold text-forest uppercase block mb-1">
+              Pilih Anggota Aktif (UC-06)
+            </label>
+            <select
+              value={anggotaId}
+              disabled={!!editingTx}
+              onChange={(e) => setAnggotaId(Number(e.target.value))}
+              className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-bold text-ink bg-surface disabled:bg-subtle"
+            >
+              {activeMembers.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.nomor_anggota} — {a.nama_anggota}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="font-bold text-forest uppercase block mb-1">
+              Tanggal Transaksi
+            </label>
+            <input
+              type="date"
+              value={tanggal}
+              disabled={!!editingTx}
+              onChange={(e) => setTanggal(e.target.value)}
+              className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink disabled:bg-subtle"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="font-bold text-forest uppercase block mb-1">
+              Simpanan Pokok (Rp)
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={pokok}
+              onChange={(e) => setPokok(Number(e.target.value))}
+              className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
+            />
+          </div>
+          <div>
+            <label className="font-bold text-forest uppercase block mb-1">
+              Simpanan Wajib (Rp)
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={wajib}
+              onChange={(e) => setWajib(Number(e.target.value))}
+              className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="font-bold text-forest uppercase block mb-1">
+              Simpanan Sukarela (Rp)
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={sukarela}
+              onChange={(e) => setSukarela(Number(e.target.value))}
+              className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
+            />
+          </div>
+          <div>
+            <label className="font-bold text-forest uppercase block mb-1">
+              Bunga Sukarela (Rp)
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={bunga}
+              onChange={(e) => setBunga(Number(e.target.value))}
+              className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
+            />
+          </div>
+        </div>
+
+        <div className="p-3.5 rounded-2xl bg-subtle flex items-center justify-between">
+          <span className="font-bold text-muted">Total Setoran Masuk Buku Kas:</span>
+          <span className="font-mono font-extrabold text-base text-forest num-strict">
+            {formatRp(totalPreview)}
+          </span>
+        </div>
+
+        {editingTx && (
+          <div className="p-3.5 rounded-2xl bg-cream/70 border border-gold">
+            <label className="font-extrabold text-forest uppercase block mb-1">
+              Alasan Koreksi (Wajib untuk Audit Trail US-10)
+            </label>
+            <input
+              type="text"
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+              required
+              className="w-full px-3 py-2 rounded-xl border border-forest/30 bg-surface font-semibold text-ink"
+            />
+          </div>
+        )}
+      </div>
+    </SlideOverDrawer>
+  );
+};

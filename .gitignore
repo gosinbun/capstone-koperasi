@@ -22,3 +22,8 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Spec docs & prototype
+*.MD
+*.md
+html proto.html

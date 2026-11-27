@@ -81,8 +81,8 @@ export const CashbookView: React.FC = () => {
                 <tr key={row.id} className="hover:bg-subtle/60 transition">
                   <td className="py-3 px-3 font-mono text-muted">{row.tanggal}</td>
                   <td className="py-3 px-3 font-mono font-bold text-forest">{row.id}</td>
-                  <td className="py-3 px-3">
-                    <span className="px-2.5 py-0.5 rounded-full bg-subtle text-forest font-bold text-[11px]">
+                  <td className="py-3 px-3 whitespace-nowrap">
+                    <span className="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full bg-subtle text-forest font-bold text-[11px]">
                       {row.modul}
                     </span>
                   </td>

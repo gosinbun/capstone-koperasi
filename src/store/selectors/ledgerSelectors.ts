@@ -1,8 +1,8 @@
 import { AppStoreState, BukuKasEntry } from '../../types';
 import { deriveBukuKasLedger } from '../../services/singleEntryEngine';
 import {
+  getMemberAllFundBalance,
   getMemberEmasBalance,
-  getMemberTabunganBalance,
   getSimpananRowTotal,
 } from '../../services/calculationEngine';
 
@@ -18,7 +18,7 @@ export function selectDashboardSummary(state: AppStoreState) {
 
   const totalSimpanan = state.simpanan.reduce((acc, s) => acc + getSimpananRowTotal(s), 0);
   const totalTabungan = state.anggota.reduce(
-    (acc, a) => acc + getMemberTabunganBalance(state.tabungan, a.id),
+    (acc, a) => acc + getMemberAllFundBalance(state.tabungan, state.simpanan, a.id, 'Tabungan Bulanan'),
     0
   );
   const totalPiutangPokok = state.pinjaman

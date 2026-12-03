@@ -50,5 +50,44 @@ export function getCurrentTimestamp(): string {
 }
 
 export function getTodayDateISO(): string {
-  return '2026-03-04';
+  return '2024-12-07';
+}
+
+export const INDONESIAN_MONTH_NAMES = [
+  'Januari',
+  'Februari',
+  'Maret',
+  'April',
+  'Mei',
+  'Juni',
+  'Juli',
+  'Agustus',
+  'September',
+  'Oktober',
+  'November',
+  'Desember',
+] as const;
+
+export const INDONESIAN_MONTH_SHORT_NAMES = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'Mei',
+  'Jun',
+  'Jul',
+  'Agt',
+  'Sep',
+  'Okt',
+  'Nov',
+  'Des',
+] as const;
+
+export function formatMonthPeriod(isoDateOrMonthKey: string): string {
+  const match = /^(\d{4})-(\d{2})/.exec(isoDateOrMonthKey.trim());
+  if (!match) return isoDateOrMonthKey;
+  const year = match[1];
+  const monthIdx = parseInt(match[2], 10) - 1;
+  const monthName = INDONESIAN_MONTH_NAMES[monthIdx] || match[2];
+  return `${monthName} ${year}`;
 }

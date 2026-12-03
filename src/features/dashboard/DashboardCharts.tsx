@@ -1,27 +1,41 @@
 import React, { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
+import { MonthlyCashbookSummary } from '../../types';
 import { DESIGN_TOKENS } from '../../config/tokens';
 
-export const CashflowBarChart: React.FC = () => {
+interface CashflowBarChartProps {
+  monthlySummaries: MonthlyCashbookSummary[];
+  range: 'semester1' | 'fullYear';
+}
+
+export const CashflowBarChart: React.FC<CashflowBarChartProps> = ({
+  monthlySummaries,
+  range,
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     if (!canvasRef.current) return;
+    const sliced = range === 'semester1' ? monthlySummaries.slice(0, 6) : monthlySummaries;
+    const labels = sliced.map((m) => m.shortLabel);
+    const masukData = sliced.map((m) => Number((m.totalMasuk / 1_000_000).toFixed(2)));
+    const keluarData = sliced.map((m) => Number((m.totalKeluar / 1_000_000).toFixed(2)));
+
     const chart = new Chart(canvasRef.current, {
       type: 'bar',
       data: {
-        labels: ['Jan', 'Feb', 'Mar', 'Apr (Est)', 'Mei (Est)', 'Jun (Est)'],
+        labels,
         datasets: [
           {
             label: 'Kas Masuk (Juta Rp)',
-            data: [12.5, 9.8, 14.2, 11.0, 13.4, 15.8],
+            data: masukData,
             backgroundColor: DESIGN_TOKENS.colors.forest,
             borderRadius: 14,
             barPercentage: 0.65,
           },
           {
             label: 'Kas Keluar (Juta Rp)',
-            data: [6.0, 3.5, 4.2, 5.0, 3.8, 4.5],
+            data: keluarData,
             backgroundColor: DESIGN_TOKENS.colors.sage,
             borderRadius: 14,
             barPercentage: 0.65,
@@ -58,7 +72,7 @@ export const CashflowBarChart: React.FC = () => {
     return () => {
       chart.destroy();
     };
-  }, []);
+  }, [monthlySummaries, range]);
 
   return (
     <div className="h-64 w-full">

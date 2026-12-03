@@ -1,22 +1,51 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Printer } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { useSingleEntryLedger } from '../../hooks/useSingleEntryLedger';
 import { formatRp } from '../../utils/formatters';
+import { MonthlyMemberReceipt } from './MonthlyMemberReceipt';
 
 export const ReceiptsView: React.FC = () => {
   const currentUser = useAppStore((s) => s.currentUser);
   const selectedReceiptTxId = useAppStore((s) => s.selectedReceiptTxId);
   const updateStoreData = useAppStore((s) => s.updateStoreData);
   const { ledger } = useSingleEntryLedger();
+  const [mode, setMode] = useState<'nota_bulanan' | 'per_transaksi'>('nota_bulanan');
 
   const selected =
     ledger.find((x) => x.id === selectedReceiptTxId) || ledger[ledger.length - 1];
 
-  if (!selected) return null;
-
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 fade-in">
+    <div className="space-y-5 fade-in">
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setMode('nota_bulanan')}
+          className={`px-4 py-2 rounded-full text-xs font-bold transition ${
+            mode === 'nota_bulanan'
+              ? 'bg-forest text-gold shadow-sm'
+              : 'bg-surface border border-sage/20 text-forest hover:bg-cream/60'
+          }`}
+        >
+          Nota Bulanan Anggota (Gabungan + WA)
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode('per_transaksi')}
+          className={`px-4 py-2 rounded-full text-xs font-bold transition ${
+            mode === 'per_transaksi'
+              ? 'bg-forest text-gold shadow-sm'
+              : 'bg-surface border border-sage/20 text-forest hover:bg-cream/60'
+          }`}
+        >
+          Kwitansi per Transaksi Satuan
+        </button>
+      </div>
+
+      {mode === 'nota_bulanan' ? (
+        <MonthlyMemberReceipt />
+      ) : !selected ? null : (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div className="lg:col-span-4 bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4">
         <h3 className="font-extrabold text-base text-ink">Pilih Transaksi Tersimpan</h3>
         <p className="text-xs text-muted">
@@ -140,6 +169,8 @@ export const ReceiptsView: React.FC = () => {
           </div>
         </div>
       </div>
+        </div>
+      )}
     </div>
   );
 };

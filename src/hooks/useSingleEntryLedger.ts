@@ -12,7 +12,9 @@ export function useSingleEntryLedger() {
   const arisan = useAppStore((s) => s.arisan);
   const peserta_arisan = useAppStore((s) => s.peserta_arisan);
   const pembayaran_arisan = useAppStore((s) => s.pembayaran_arisan);
+  const pencairan_arisan = useAppStore((s) => s.pencairan_arisan);
   const tabungan_emas = useAppStore((s) => s.tabungan_emas);
+  const operasional_kas = useAppStore((s) => s.operasional_kas);
   const shu_meta = useAppStore((s) => s.shu_meta);
   const currentUser = useAppStore((s) => s.currentUser);
   const hargaEmasPerGram = useAppStore((s) => s.hargaEmasPerGram);
@@ -37,7 +39,9 @@ export function useSingleEntryLedger() {
         arisan,
         peserta_arisan,
         pembayaran_arisan,
+        pencairan_arisan,
         tabungan_emas,
+        operasional_kas,
         shu_meta,
       }),
     [
@@ -55,7 +59,9 @@ export function useSingleEntryLedger() {
       arisan,
       peserta_arisan,
       pembayaran_arisan,
+      pencairan_arisan,
       tabungan_emas,
+      operasional_kas,
       shu_meta,
     ]
   );

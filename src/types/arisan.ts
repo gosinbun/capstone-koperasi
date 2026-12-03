@@ -1,4 +1,4 @@
-import { KoreksiInfo } from './common';
+import { KoreksiInfo, PaymentMethod } from './common';
 
 export type ArisanType = 'Reguler' | 'Emas';
 export type ArisanMemberStatus = 'Aktif' | 'Pemenang';
@@ -27,9 +27,25 @@ export interface PembayaranArisan {
   anggota_id: number;
   tanggal_bayar: string;
   nominal_pembayaran: number;
+  metode_bayar?: PaymentMethod;
   created_by: string;
   is_koreksi: boolean;
   koreksi_info: KoreksiInfo | null;
+}
+
+export interface PencairanArisan {
+  id: string;
+  arisan_id: number;
+  peserta_arisan_id: number;
+  anggota_id: number;
+  jenis_arisan: ArisanType;
+  urutan_pemenang: number;
+  tanggal_cair: string;
+  total_pool: number;
+  potongan_arisan: number;
+  nominal_hadiah_bersih: number;
+  metode_bayar: PaymentMethod;
+  created_by: string;
 }
 
 export interface CreateArisanGroupDTO {
@@ -51,6 +67,7 @@ export interface CreatePembayaranArisanDTO {
   anggota_id: number;
   tanggal_bayar: string;
   nominal_pembayaran: number;
+  metode_bayar?: PaymentMethod;
 }
 
 export interface KoreksiPembayaranArisanDTO {

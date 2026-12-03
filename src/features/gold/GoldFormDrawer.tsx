@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { RefreshCw } from 'lucide-react';
 import { DepositType, TabunganEmasTransaction } from '../../types';
 import { SlideOverDrawer } from '../../components/layout/SlideOverDrawer';
 import { useAppStore } from '../../store/useAppStore';
@@ -21,6 +22,8 @@ export const GoldFormDrawer: React.FC<GoldFormDrawerProps> = ({
   const anggota = useAppStore((s) => s.anggota);
   const tabunganEmas = useAppStore((s) => s.tabungan_emas);
   const hargaEmasPerGram = useAppStore((s) => s.hargaEmasPerGram);
+  const goldPriceStatus = useAppStore((s) => s.goldPriceStatus);
+  const refreshLiveGoldPrice = useAppStore((s) => s.refreshLiveGoldPrice);
   const showToast = useAppStore((s) => s.showToast);
 
   const activeMembers = anggota.filter((a) => a.status === 'Aktif');
@@ -167,9 +170,22 @@ export const GoldFormDrawer: React.FC<GoldFormDrawerProps> = ({
         </div>
 
         <div>
-          <label className="font-bold text-forest uppercase block mb-1">
-            Harga Emas Saat Transaksi (Rp / Gram)
-          </label>
+          <div className="flex items-center justify-between mb-1">
+            <label className="font-bold text-forest uppercase block">
+              Harga Emas Saat Transaksi (Rp / Gram)
+            </label>
+            <button
+              type="button"
+              disabled={goldPriceStatus === 'loading'}
+              onClick={() => void refreshLiveGoldPrice(true)}
+              className="text-[11px] font-bold text-forest hover:underline flex items-center gap-1 disabled:opacity-60"
+            >
+              <RefreshCw
+                className={`w-3 h-3 ${goldPriceStatus === 'loading' ? 'animate-spin' : ''}`}
+              />
+              <span>Ambil Harga Live</span>
+            </button>
+          </div>
           <input
             type="number"
             min={1}

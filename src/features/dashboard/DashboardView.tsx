@@ -1,26 +1,33 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, BarChart3, CreditCard, ShieldCheck } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { useSingleEntryLedger } from '../../hooks/useSingleEntryLedger';
+import { deriveMonthlyCashbookSummaries } from '../../services/singleEntryEngine';
+import {
+  deriveCooperativeHealth,
+  deriveFinancialStatements,
+} from '../../services/financialReportEngine';
 import { formatGram, formatRp } from '../../utils/formatters';
 import { CashflowBarChart, PortfolioDoughnutChart } from './DashboardCharts';
 import { DashboardRecentMutations } from './DashboardRecentMutations';
+import { CooperativeHealthCard } from './CooperativeHealthCard';
 
 export const DashboardView: React.FC = () => {
-  const currentUser = useAppStore((s) => s.currentUser);
-  const hargaEmasPerGram = useAppStore((s) => s.hargaEmasPerGram);
-  const shuMeta = useAppStore((s) => s.shu_meta);
-  const navigateTo = useAppStore((s) => s.navigateTo);
+  const storeState = useAppStore();
+  const { currentUser, saldoAwalKas, hargaEmasPerGram, goldPriceStatus, shu_meta: shuMeta, navigateTo } = storeState;
+  const [chartRange, setChartRange] = useState<'semester1' | 'fullYear'>('semester1');
+  const { ledger, posisiKasAkhir, totalSimpanan, totalTabungan, totalPiutangPokok, totalEmasGram, anggotaAktif } = useSingleEntryLedger();
 
-  const {
-    ledger,
-    posisiKasAkhir,
-    totalSimpanan,
-    totalTabungan,
-    totalPiutangPokok,
-    totalEmasGram,
-    anggotaAktif,
-  } = useSingleEntryLedger();
+  const activeYear = shuMeta.tahun_buku || 2024;
+  const monthly2026 = useMemo(
+    () => deriveMonthlyCashbookSummaries(ledger, saldoAwalKas, activeYear),
+    [ledger, saldoAwalKas, activeYear]
+  );
+
+  const healthReport = useMemo(() => {
+    const { balanceSheet } = deriveFinancialStatements(storeState, activeYear);
+    return deriveCooperativeHealth(storeState, ledger, balanceSheet);
+  }, [storeState, ledger, activeYear]);
 
   const isKetua = currentUser.role === 'Ketua';
   const recentLedger = ledger.slice(-5).reverse();
@@ -59,7 +66,7 @@ export const DashboardView: React.FC = () => {
               </p>
               <div className="flex items-center justify-between mt-5 pt-3 border-t border-sage/30 text-[11px] font-mono text-gold">
                 <span>SINGLE-ENTRY LEDGER</span>
-                <span>RAT 2026 READY</span>
+                <span>RAT {activeYear} READY</span>
               </div>
             </div>
 
@@ -89,12 +96,28 @@ export const DashboardView: React.FC = () => {
               </div>
             </div>
             <div className="flex items-center gap-1 bg-subtle p-1 rounded-full text-xs font-bold">
-              <span className="px-3 py-1 rounded-full text-muted">Bulanan</span>
-              <span className="px-3 py-1 rounded-full bg-forest text-gold">Semester I</span>
+              <button
+                type="button"
+                onClick={() => setChartRange('semester1')}
+                className={`px-3 py-1 rounded-full transition ${
+                  chartRange === 'semester1' ? 'bg-forest text-gold' : 'text-muted'
+                }`}
+              >
+                Semester I
+              </button>
+              <button
+                type="button"
+                onClick={() => setChartRange('fullYear')}
+                className={`px-3 py-1 rounded-full transition ${
+                  chartRange === 'fullYear' ? 'bg-forest text-gold' : 'text-muted'
+                }`}
+              >
+                1 Tahun ({shuMeta.tahun_buku || 2026})
+              </button>
             </div>
           </div>
 
-          <CashflowBarChart />
+          <CashflowBarChart monthlySummaries={monthly2026} range={chartRange} />
         </div>
 
         <div className="lg:col-span-3 flex flex-col gap-6">
@@ -121,6 +144,9 @@ export const DashboardView: React.FC = () => {
               </p>
               <p className="text-xs font-mono font-bold text-ink num-strict mt-1">
                 ≈ {formatRp(totalEmasGram * hargaEmasPerGram)}
+              </p>
+              <p className="text-[11px] font-mono text-sage-dark num-strict mt-0.5">
+                @ {formatRp(hargaEmasPerGram)}/gr ({goldPriceStatus === 'live' ? 'Live' : 'Acuan'})
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2 pt-2">
@@ -162,6 +188,8 @@ export const DashboardView: React.FC = () => {
         </div>
       </div>
 
+      <CooperativeHealthCard health={healthReport} onOpenReports={() => navigateTo('laporan')} />
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <DashboardRecentMutations
           recentLedger={recentLedger}
@@ -189,7 +217,7 @@ export const DashboardView: React.FC = () => {
 
           <div className="mt-4 pt-4 border-t border-sage/15 flex items-center justify-between">
             <div>
-              <p className="text-xs text-muted">Estimasi SHU Berjalan (2026)</p>
+              <p className="text-xs text-muted">Estimasi SHU Berjalan ({activeYear})</p>
               <p className="font-mono font-extrabold text-lg text-forest num-strict">
                 {formatRp(shuMeta.laba_rugi_berjalan)}
               </p>

@@ -66,7 +66,7 @@ export const AuditTrailModal: React.FC = () => {
           <div className="p-4 rounded-2xl bg-cream/60 border border-gold">
             <p className="text-xs font-bold text-forest">Alasan Koreksi Bendahara:</p>
             <p className="text-xs text-ink mt-0.5">
-              "{koreksiInfo.reason || 'Perbaikan salah ketik nominal kas harian'}"
+              "{koreksiInfo.reason || 'Perbaikan salah ketik nominal transaksi bulanan'}"
             </p>
             <p className="text-[11px] text-muted mt-2">
               Waktu Koreksi:{' '}

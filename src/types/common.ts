@@ -1,5 +1,7 @@
 export type UIStateMode = 'normal' | 'loading' | 'empty' | 'error';
 
+export type PaymentMethod = 'Tunai' | 'Transfer Bank';
+
 export type ModuleRouteId =
   | 'dashboard'
   | 'anggota'

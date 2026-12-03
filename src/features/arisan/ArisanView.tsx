@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Sparkles, UserPlus } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { PembayaranArisan } from '../../types';
-import { formatRp } from '../../utils/formatters';
+import { formatMonthPeriod, formatRp } from '../../utils/formatters';
 import { StubExtendedService } from '../../services/stubExtendedService';
 import { AuditBadgeButton } from '../../components/ui/AuditBadgeButton';
 import { ArisanPaymentDrawer } from './ArisanPaymentDrawer';
@@ -19,6 +19,14 @@ export const ArisanView: React.FC = () => {
   const [paymentDrawerOpen, setPaymentDrawerOpen] = useState(false);
   const [groupDrawerOpen, setGroupDrawerOpen] = useState(false);
   const [editingPayment, setEditingPayment] = useState<PembayaranArisan | null>(null);
+  const arisanPeriods = Array.from(
+    new Set(pembayaranArisan.map((p) => p.tanggal_bayar.slice(0, 7)))
+  ).sort((a, b) => b.localeCompare(a));
+  const [selectedPeriod, setSelectedPeriod] = useState<string>(arisanPeriods[0] || 'ALL');
+  const visiblePayments =
+    selectedPeriod === 'ALL'
+      ? pembayaranArisan
+      : pembayaranArisan.filter((p) => p.tanggal_bayar.startsWith(selectedPeriod));
 
   const getMember = (anggotaId: number) =>
     anggota.find((a) => Number(a.id) === Number(anggotaId)) || {
@@ -34,8 +42,8 @@ export const ArisanView: React.FC = () => {
     }
     const m = getMember(res.data.anggota_id);
     showToast(
-      'Pengundian Arisan Berhasil!',
-      `Selamat! ${m.nama_anggota} terpilih sebagai Pemenang Ke-${res.data.urutan_pemenang}.`,
+      'Pengundian & Pencairan Arisan Berhasil!',
+      `${m.nama_anggota} terpilih sebagai Pemenang Ke-${res.data.urutan_pemenang}. ${res.message}`,
       'success'
     );
   };
@@ -102,28 +110,24 @@ export const ArisanView: React.FC = () => {
                     <span>Undi Pemenang Berikutnya</span>
                   </button>
                 </div>
-                <div className="divide-y divide-sage/10 text-xs">
+                <div className="divide-y divide-sage/10 text-xs max-h-56 overflow-y-auto pr-1">
                   {peserta.map((ps) => {
                     const m = getMember(ps.anggota_id);
                     return (
-                      <div key={ps.id} className="py-2.5 flex items-center justify-between">
+                      <div key={ps.id} className="py-2 flex items-center justify-between">
                         <div>
                           <span className="font-bold text-ink">{m.nama_anggota}</span>
-                          <span className="text-[11px] font-mono text-muted ml-1">
-                            ({m.nomor_anggota})
+                          <span className="text-[11px] font-mono text-muted ml-1">({m.nomor_anggota})</span>
+                        </div>
+                        {ps.status === 'Pemenang' ? (
+                          <span className="px-2.5 py-0.5 rounded-full bg-gold text-forest font-extrabold text-[11px]">
+                            🏆 Pemenang Ke-{ps.urutan_pemenang}
                           </span>
-                        </div>
-                        <div>
-                          {ps.status === 'Pemenang' ? (
-                            <span className="px-2.5 py-0.5 rounded-full bg-gold text-forest font-extrabold text-[11px]">
-                              🏆 Pemenang Ke-{ps.urutan_pemenang}
-                            </span>
-                          ) : (
-                            <span className="px-2.5 py-0.5 rounded-full bg-subtle text-muted font-semibold text-[11px]">
-                              Menunggu Undian
-                            </span>
-                          )}
-                        </div>
+                        ) : (
+                          <span className="px-2.5 py-0.5 rounded-full bg-subtle text-muted font-semibold text-[11px]">
+                            Menunggu Undian
+                          </span>
+                        )}
                       </div>
                     );
                   })}
@@ -144,23 +148,23 @@ export const ArisanView: React.FC = () => {
               Setiap pembayaran iuran otomatis tercatat ke Buku Kas dan siap dicetak kwitansinya.
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setGroupDrawerOpen(true)}
-              className="px-4 py-2.5 rounded-full bg-subtle hover:bg-gold text-forest text-xs font-bold flex items-center gap-1.5 transition"
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              aria-label="Filter Periode Iuran Arisan"
+              value={selectedPeriod}
+              onChange={(e) => setSelectedPeriod(e.target.value)}
+              className="px-3.5 py-2 rounded-full bg-subtle border border-sage/30 text-xs font-bold text-forest"
             >
+              <option value="ALL">Semua ({pembayaranArisan.length})</option>
+              {arisanPeriods.map((p) => (
+                <option key={p} value={p}>{formatMonthPeriod(p)}</option>
+              ))}
+            </select>
+            <button type="button" onClick={() => setGroupDrawerOpen(true)} className="px-4 py-2.5 rounded-full bg-subtle hover:bg-gold text-forest text-xs font-bold flex items-center gap-1.5 transition">
               <UserPlus className="w-4 h-4" />
               <span>Kelola Kelompok / Peserta</span>
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setEditingPayment(null);
-                setPaymentDrawerOpen(true);
-              }}
-              className="px-5 py-2.5 rounded-full bg-forest hover:bg-forest-hover text-gold text-xs font-bold flex items-center gap-2 transition"
-            >
+            <button type="button" onClick={() => { setEditingPayment(null); setPaymentDrawerOpen(true); }} className="px-5 py-2.5 rounded-full bg-forest hover:bg-forest-hover text-gold text-xs font-bold flex items-center gap-2 transition">
               <Plus className="w-4 h-4" />
               <span>Catat Pembayaran Iuran</span>
             </button>
@@ -180,7 +184,7 @@ export const ArisanView: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-sage/10 text-xs">
-              {pembayaranArisan.map((pa) => {
+              {visiblePayments.map((pa) => {
                 const g = arisan.find((x) => Number(x.id) === Number(pa.arisan_id)) || {
                   nama_kelompok: '-',
                   jenis_arisan: 'Reguler',

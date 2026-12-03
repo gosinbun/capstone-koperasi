@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import {
   AppStoreState,
   AuditModalData,
+  GoldPriceStatus,
   KoreksiInfo,
   ModuleRouteId,
   ToastMessage,
@@ -10,6 +11,8 @@ import {
 } from '../types';
 import { NAV_ITEMS } from '../config/navigation';
 import { cloneSeedData, loadPersistedState, savePersistedState } from './storeHelpers';
+import { fetchLiveGoldPrice } from '../services/goldPriceService';
+import { formatRp } from '../utils/formatters';
 
 export interface AppStore extends AppStoreState {
   currentPage: ModuleRouteId;
@@ -19,6 +22,9 @@ export interface AppStore extends AppStoreState {
   revealedNIKs: Record<number, boolean>;
   toasts: ToastMessage[];
   auditModal: AuditModalData;
+  goldPriceStatus: GoldPriceStatus;
+  goldPriceSource: string;
+  goldPriceUpdatedAt: string | null;
 
   navigateTo: (page: ModuleRouteId) => void;
   toggleSidebar: () => void;
@@ -35,6 +41,7 @@ export interface AppStore extends AppStoreState {
   selectMemberHistory: (anggotaId: number) => void;
   printReceiptForTx: (txId: string) => void;
   updateStoreData: (partial: Partial<AppStoreState>) => void;
+  refreshLiveGoldPrice: (notify?: boolean) => Promise<void>;
   resetDemoDatabase: () => void;
 }
 
@@ -54,6 +61,9 @@ export const useAppStore = create<AppStore>((set, get) => ({
     moduleName: '',
     koreksiInfo: null,
   },
+  goldPriceStatus: 'idle',
+  goldPriceSource: 'Menunggu sinkronisasi pasar emas...',
+  goldPriceUpdatedAt: null,
 
   navigateTo: (page) => {
     const role = get().currentUser.role;
@@ -174,6 +184,37 @@ export const useAppStore = create<AppStore>((set, get) => ({
   updateStoreData: (partial) => {
     set((s) => ({ ...s, ...partial }));
     savePersistedState(get());
+  },
+
+  refreshLiveGoldPrice: async (notify = false) => {
+    set({ goldPriceStatus: 'loading' });
+    const currentFallback = get().hargaEmasPerGram;
+    const result = await fetchLiveGoldPrice(currentFallback);
+    set({
+      hargaEmasPerGram: result.pricePerGramIdr,
+      goldPriceStatus: result.isLive ? 'live' : 'fallback',
+      goldPriceSource: result.source,
+      goldPriceUpdatedAt: result.updatedAt,
+    });
+    savePersistedState(get());
+
+    if (notify) {
+      if (result.isLive) {
+        get().showToast(
+          'Harga Emas Real-Time Diperbarui',
+          `Harga acuan saat ini: ${formatRp(result.pricePerGramIdr)} / gram (${result.source}).`,
+          'success'
+        );
+      } else {
+        get().showToast(
+          'Mode Fallback Harga Emas',
+          `Gagal menghubungi server pasar emas. Menggunakan harga tersimpan: ${formatRp(
+            result.pricePerGramIdr
+          )} / gram.`,
+          'warning'
+        );
+      }
+    }
   },
 
   resetDemoDatabase: () => {

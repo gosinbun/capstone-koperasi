@@ -9,6 +9,7 @@ export interface Anggota {
   nomor_telepon: string;
   tanggal_bergabung: string;
   status: MemberStatus;
+  is_pendiri?: boolean;
 }
 
 export interface SaveAnggotaDTO {
@@ -20,4 +21,5 @@ export interface SaveAnggotaDTO {
   nomor_telepon: string;
   tanggal_bergabung?: string;
   status: MemberStatus;
+  is_pendiri?: boolean;
 }

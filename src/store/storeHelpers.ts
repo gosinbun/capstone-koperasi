@@ -14,24 +14,39 @@ export function cloneSeedData(): AppStoreState {
 }
 
 export function loadPersistedState(): AppStoreState {
+  const seed = cloneSeedData();
+  if (typeof localStorage === 'undefined') {
+    return seed;
+  }
   try {
     const raw = localStorage.getItem(APP_CONFIG.STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<AppStoreState>;
       if (parsed && Array.isArray(parsed.anggota) && Array.isArray(parsed.simpanan)) {
         return {
-          ...cloneSeedData(),
+          ...seed,
           ...parsed,
+          pencairan_arisan: Array.isArray(parsed.pencairan_arisan)
+            ? parsed.pencairan_arisan
+            : seed.pencairan_arisan,
+          operasional_kas: Array.isArray(parsed.operasional_kas)
+            ? parsed.operasional_kas
+            : seed.operasional_kas,
+          shu_meta: {
+            ...seed.shu_meta,
+            ...(parsed.shu_meta || {}),
+          },
         };
       }
     }
   } catch (error) {
     console.warn('Gagal memuat localStorage, memulihkan data seed:', error);
   }
-  return cloneSeedData();
+  return seed;
 }
 
 export function savePersistedState(state: AppStoreState): void {
+  if (typeof localStorage === 'undefined') return;
   try {
     const payload: AppStoreState = {
       currentUser: state.currentUser,
@@ -48,7 +63,9 @@ export function savePersistedState(state: AppStoreState): void {
       arisan: state.arisan,
       peserta_arisan: state.peserta_arisan,
       pembayaran_arisan: state.pembayaran_arisan,
+      pencairan_arisan: state.pencairan_arisan,
       tabungan_emas: state.tabungan_emas,
+      operasional_kas: state.operasional_kas,
       shu_meta: state.shu_meta,
     };
     localStorage.setItem(APP_CONFIG.STORAGE_KEY, JSON.stringify(payload));

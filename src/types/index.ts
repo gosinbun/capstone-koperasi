@@ -14,8 +14,9 @@ import { Anggota } from './member';
 import { SimpananTransaction } from './savings';
 import { TabunganTransaction } from './deposit';
 import { PinjamanContract, AngsuranTransaction } from './loan';
-import { ArisanGroup, PesertaArisan, PembayaranArisan } from './arisan';
+import { ArisanGroup, PesertaArisan, PembayaranArisan, PencairanArisan } from './arisan';
 import { TabunganEmasTransaction } from './gold';
+import { OperasionalKasTransaction } from './cashbook';
 import { SHUMeta } from './shu';
 
 export interface AppStoreState {
@@ -33,6 +34,8 @@ export interface AppStoreState {
   arisan: ArisanGroup[];
   peserta_arisan: PesertaArisan[];
   pembayaran_arisan: PembayaranArisan[];
+  pencairan_arisan: PencairanArisan[];
   tabungan_emas: TabunganEmasTransaction[];
+  operasional_kas: OperasionalKasTransaction[];
   shu_meta: SHUMeta;
 }

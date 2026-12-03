@@ -52,7 +52,10 @@ export const StubCorrectionService = {
       payload.simpanan_pokok +
       payload.simpanan_wajib +
       payload.simpanan_sukarela +
-      payload.bunga_simpanan_sukarela;
+      payload.bunga_simpanan_sukarela +
+      Number(payload.iuran_sosial ?? target.iuran_sosial ?? 0) +
+      Number(payload.simpanan_berjangka ?? target.simpanan_berjangka ?? 0) +
+      Number(payload.titipan_ibu_ibu ?? target.titipan_ibu_ibu ?? 0);
 
     const updatedTx: SimpananTransaction = {
       ...target,
@@ -60,6 +63,9 @@ export const StubCorrectionService = {
       simpanan_wajib: payload.simpanan_wajib,
       simpanan_sukarela: payload.simpanan_sukarela,
       bunga_simpanan_sukarela: payload.bunga_simpanan_sukarela,
+      iuran_sosial: Number(payload.iuran_sosial ?? target.iuran_sosial ?? 0),
+      simpanan_berjangka: Number(payload.simpanan_berjangka ?? target.simpanan_berjangka ?? 0),
+      titipan_ibu_ibu: Number(payload.titipan_ibu_ibu ?? target.titipan_ibu_ibu ?? 0),
       is_koreksi: true,
       koreksi_info: {
         old_summary: `Total: ${formatRp(oldTotal)}`,

@@ -44,11 +44,11 @@ export const NAV_ITEMS: NavItemConfig[] = [
   },
   {
     id: 'tabungan',
-    label: 'Tabungan Harian',
+    label: 'Tabungan Bulanan',
     group: 'Transaksi Single-Entry',
     roles: ['Bendahara'],
-    title: 'Pengelolaan Tabungan Harian',
-    subtitle: 'Mutasi setoran dan penarikan kas harian dengan validasi saldo otomatis (FR-05 / US-04).',
+    title: 'Pengelolaan Tabungan Bulanan',
+    subtitle: 'Mutasi setoran dan penarikan tabungan bulanan anggota dengan validasi saldo otomatis (FR-05 / US-04).',
   },
   {
     id: 'pinjaman',
@@ -76,11 +76,11 @@ export const NAV_ITEMS: NavItemConfig[] = [
   },
   {
     id: 'bukukas',
-    label: 'Buku Kas Terpadu',
+    label: 'Buku Kas Bulanan',
     group: 'Keuangan & RAT',
     roles: ['Bendahara', 'Ketua'],
-    title: 'Buku Kas Terpadu (Single-Entry Ledger)',
-    subtitle: 'Konsolidasi otomatis seluruh arus kas masuk (Debit) dan kas keluar (Kredit) tanpa input ulang (FR-15).',
+    title: 'Buku Kas Bulanan & Buku Besar per Bulan',
+    subtitle: 'Buku kas dikelompokkan per bulan dengan saldo pindahan otomatis dan ringkasan Buku Besar tahunan per bulan (FR-15).',
   },
   {
     id: 'shu',

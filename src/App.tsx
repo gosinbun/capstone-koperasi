@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAppStore } from './store/useAppStore';
 import { CollapsibleSidebar } from './components/layout/CollapsibleSidebar';
 import { AppHeader } from './components/layout/AppHeader';
@@ -24,7 +24,12 @@ import { UsersView } from './features/users/UsersView';
 
 export const App: React.FC = () => {
   const currentPage = useAppStore((s) => s.currentPage);
+  const refreshLiveGoldPrice = useAppStore((s) => s.refreshLiveGoldPrice);
   const [quickSimpananOpen, setQuickSimpananOpen] = useState(false);
+
+  useEffect(() => {
+    void refreshLiveGoldPrice(false);
+  }, [refreshLiveGoldPrice]);
 
   const renderPageContent = () => {
     switch (currentPage) {

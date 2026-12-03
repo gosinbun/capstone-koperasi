@@ -1,4 +1,4 @@
-import { KoreksiInfo } from './common';
+import { KoreksiInfo, PaymentMethod } from './common';
 
 export interface SimpananTransaction {
   id: string;
@@ -8,6 +8,10 @@ export interface SimpananTransaction {
   simpanan_wajib: number;
   simpanan_sukarela: number;
   bunga_simpanan_sukarela: number;
+  iuran_sosial?: number;
+  simpanan_berjangka?: number;
+  titipan_ibu_ibu?: number;
+  metode_bayar?: PaymentMethod;
   created_by: string;
   is_koreksi: boolean;
   koreksi_info: KoreksiInfo | null;
@@ -20,6 +24,10 @@ export interface CreateSimpananDTO {
   simpanan_wajib: number;
   simpanan_sukarela: number;
   bunga_simpanan_sukarela: number;
+  iuran_sosial?: number;
+  simpanan_berjangka?: number;
+  titipan_ibu_ibu?: number;
+  metode_bayar?: PaymentMethod;
 }
 
 export interface KoreksiSimpananDTO {
@@ -28,5 +36,8 @@ export interface KoreksiSimpananDTO {
   simpanan_wajib: number;
   simpanan_sukarela: number;
   bunga_simpanan_sukarela: number;
+  iuran_sosial?: number;
+  simpanan_berjangka?: number;
+  titipan_ibu_ibu?: number;
   reason: string;
 }

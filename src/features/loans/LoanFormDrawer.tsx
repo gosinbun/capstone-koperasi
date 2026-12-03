@@ -36,6 +36,11 @@ export const LoanFormDrawer: React.FC<LoanFormDrawerProps> = ({ isOpen, onClose 
     }
   }, [isOpen]);
 
+  const maxTenor =
+    jenis === 'Sebrakan'
+      ? APP_CONFIG.MAX_SEBRAKAN_TENOR_MONTHS
+      : APP_CONFIG.MAX_REGULER_TENOR_MONTHS;
+
   const handleJenisChange = (nextJenis: LoanType) => {
     setJenis(nextJenis);
     setBunga(
@@ -43,9 +48,18 @@ export const LoanFormDrawer: React.FC<LoanFormDrawerProps> = ({ isOpen, onClose 
         ? APP_CONFIG.DEFAULT_SEBRAKAN_INTEREST
         : APP_CONFIG.DEFAULT_LOAN_INTEREST_FLAT
     );
-    if (nextJenis === 'Sebrakan' && tenor > 3) {
-      setTenor(3);
+    if (nextJenis === 'Sebrakan' && tenor > APP_CONFIG.MAX_SEBRAKAN_TENOR_MONTHS) {
+      setTenor(APP_CONFIG.MAX_SEBRAKAN_TENOR_MONTHS);
     }
+  };
+
+  const handleTenorChange = (rawVal: number) => {
+    if (Number.isNaN(rawVal)) {
+      setTenor(1);
+      return;
+    }
+    const clamped = Math.min(maxTenor, Math.max(1, Math.round(rawVal)));
+    setTenor(clamped);
   };
 
   const calc = calculateLoanDisbursement(nominal, tenor, jenis, bunga);
@@ -132,20 +146,28 @@ export const LoanFormDrawer: React.FC<LoanFormDrawerProps> = ({ isOpen, onClose 
               onChange={(e) => handleJenisChange(e.target.value as LoanType)}
               className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-bold text-ink bg-surface"
             >
-              <option value="Reguler">Reguler (Cicilan Pokok+Bunga)</option>
-              <option value="Sebrakan">Sebrakan (Pokok Akhir Tenor)</option>
+              <option value="Reguler">Reguler (Maks. 36 Bln, Cicil Pokok+Bunga)</option>
+              <option value="Sebrakan">Sebrakan (Maks. 3 Bln, Cicil Pokok+Bunga)</option>
             </select>
           </div>
           <div>
-            <label className="font-bold text-forest uppercase block mb-1">Tenor (Bulan)</label>
+            <label className="font-bold text-forest uppercase block mb-1">
+              Tenor (Maks. {maxTenor} Bulan)
+            </label>
             <input
               type="number"
               min={1}
-              max={36}
+              max={maxTenor}
               value={tenor}
-              onChange={(e) => setTenor(Number(e.target.value))}
+              onChange={(e) => handleTenorChange(Number(e.target.value))}
               className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
             />
+            {jenis === 'Sebrakan' && (
+              <p className="text-[11px] font-semibold text-amber-800 mt-1">
+                Pinjaman Sebrakan dibatasi maksimal {APP_CONFIG.MAX_SEBRAKAN_TENOR_MONTHS} bulan
+                cicilan.
+              </p>
+            )}
           </div>
         </div>
 
@@ -193,6 +215,12 @@ export const LoanFormDrawer: React.FC<LoanFormDrawerProps> = ({ isOpen, onClose 
             <span className="text-forest font-semibold">Dana Bersih Diterima Anggota:</span>
             <strong className="font-mono text-forest num-strict">
               {formatRp(calc.danaBersihCair)}
+            </strong>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-forest font-semibold">Estimasi Cicilan Pokok / Bulan:</span>
+            <strong className="font-mono text-forest num-strict">
+              {formatRp(calc.estimasiPokokBulanan)}
             </strong>
           </div>
           <div className="flex justify-between">

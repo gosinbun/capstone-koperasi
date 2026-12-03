@@ -6,6 +6,7 @@ import { formatRp } from '../../utils/formatters';
 import { AuditBadgeButton } from '../../components/ui/AuditBadgeButton';
 import { LoanFormDrawer } from './LoanFormDrawer';
 import { InstallmentFormDrawer } from './InstallmentFormDrawer';
+import { MonthlyBillingTab } from './MonthlyBillingTab';
 
 export const LoansView: React.FC = () => {
   const pinjaman = useAppStore((s) => s.pinjaman);
@@ -13,6 +14,7 @@ export const LoansView: React.FC = () => {
   const anggota = useAppStore((s) => s.anggota);
   const printReceiptForTx = useAppStore((s) => s.printReceiptForTx);
 
+  const [activeTab, setActiveTab] = useState<'kontrak' | 'tagihan'>('kontrak');
   const [loanDrawerOpen, setLoanDrawerOpen] = useState(false);
   const [installmentDrawerOpen, setInstallmentDrawerOpen] = useState(false);
   const [editingAngsuran, setEditingAngsuran] = useState<AngsuranTransaction | null>(null);
@@ -23,6 +25,35 @@ export const LoansView: React.FC = () => {
 
   return (
     <div className="space-y-6 fade-in">
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab('kontrak')}
+          className={`px-4 py-2 rounded-full text-xs font-bold transition ${
+            activeTab === 'kontrak'
+              ? 'bg-forest text-gold shadow-sm'
+              : 'bg-surface border border-sage/20 text-forest hover:bg-cream/60'
+          }`}
+        >
+          Kontrak Pinjaman & Angsuran
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('tagihan')}
+          className={`px-4 py-2 rounded-full text-xs font-bold transition ${
+            activeTab === 'tagihan'
+              ? 'bg-forest text-gold shadow-sm'
+              : 'bg-surface border border-sage/20 text-forest hover:bg-cream/60'
+          }`}
+        >
+          Tagihan Bulan Ini (Siap Kirim WA)
+        </button>
+      </div>
+
+      {activeTab === 'tagihan' ? (
+        <MonthlyBillingTab />
+      ) : (
+        <>
       <div className="bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -30,8 +61,9 @@ export const LoansView: React.FC = () => {
               Daftar Kontrak Pinjaman Anggota (Reguler & Sebrakan)
             </h3>
             <p className="text-xs text-muted">
-              Aturan Bisnis US-05: Pengajuan baru otomatis ditolak jika anggota memiliki pinjaman
-              berstatus <strong>Menunggak</strong>.
+              Aturan Bisnis US-05: Pengajuan baru ditolak jika anggota berstatus{' '}
+              <strong>Menunggak</strong>, dan <strong>Pinjaman Sebrakan</strong> hanya dapat
+              dicicil maksimal <strong>3 bulan</strong> (pokok + bunga).
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -196,6 +228,8 @@ export const LoansView: React.FC = () => {
         editingTx={editingAngsuran}
         onClose={() => setInstallmentDrawerOpen(false)}
       />
+        </>
+      )}
     </div>
   );
 };

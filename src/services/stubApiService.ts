@@ -24,10 +24,11 @@ import {
   User,
 } from '../types';
 import { useAppStore } from '../store/useAppStore';
+import { APP_CONFIG } from '../config/constants';
 import {
   calculateGoldGram,
+  getMemberAllFundBalance,
   getMemberEmasBalance,
-  getMemberTabunganBalance,
   validateWithdrawal,
 } from './calculationEngine';
 import {
@@ -157,7 +158,10 @@ export const StubApiService = {
       payload.simpanan_pokok +
       payload.simpanan_wajib +
       payload.simpanan_sukarela +
-      payload.bunga_simpanan_sukarela;
+      payload.bunga_simpanan_sukarela +
+      Number(payload.iuran_sosial || 0) +
+      Number(payload.simpanan_berjangka || 0) +
+      Number(payload.titipan_ibu_ibu || 0);
     if (total <= 0) {
       return buildResponse<SimpananTransaction>(
         false,
@@ -173,6 +177,10 @@ export const StubApiService = {
         store.simpanan.map((s) => s.id)
       ),
       ...payload,
+      iuran_sosial: Number(payload.iuran_sosial || 0),
+      simpanan_berjangka: Number(payload.simpanan_berjangka || 0),
+      titipan_ibu_ibu: Number(payload.titipan_ibu_ibu || 0),
+      metode_bayar: payload.metode_bayar || 'Tunai',
       created_by: store.currentUser.nama,
       is_koreksi: false,
       koreksi_info: null,
@@ -188,7 +196,13 @@ export const StubApiService = {
 
   async createTabungan(payload: CreateTabunganDTO): Promise<ApiResponse<TabunganTransaction>> {
     const store = useAppStore.getState();
-    const currentBal = getMemberTabunganBalance(store.tabungan, payload.anggota_id);
+    const source = payload.sumber_dana || 'Tabungan Bulanan';
+    const currentBal = getMemberAllFundBalance(
+      store.tabungan,
+      store.simpanan,
+      payload.anggota_id,
+      source
+    );
     if (payload.nominal <= 0) {
       return buildResponse<TabunganTransaction>(
         false,
@@ -215,6 +229,8 @@ export const StubApiService = {
         store.tabungan.map((t) => t.id)
       ),
       ...payload,
+      sumber_dana: source,
+      metode_bayar: payload.metode_bayar || 'Tunai',
       sisa_saldo: newBal,
       created_by: store.currentUser.nama,
       is_koreksi: false,
@@ -250,9 +266,31 @@ export const StubApiService = {
         null
       );
     }
+    if (
+      payload.jenis_pinjaman === 'Sebrakan' &&
+      (payload.tenor_bulan < 1 || payload.tenor_bulan > APP_CONFIG.MAX_SEBRAKAN_TENOR_MONTHS)
+    ) {
+      return buildResponse<PinjamanContract>(
+        false,
+        422,
+        `Pinjaman Sebrakan hanya dapat dicicil 1 hingga maksimal ${APP_CONFIG.MAX_SEBRAKAN_TENOR_MONTHS} bulan.`,
+        null
+      );
+    }
+    if (
+      payload.jenis_pinjaman === 'Reguler' &&
+      (payload.tenor_bulan < 1 || payload.tenor_bulan > APP_CONFIG.MAX_REGULER_TENOR_MONTHS)
+    ) {
+      return buildResponse<PinjamanContract>(
+        false,
+        422,
+        `Tenor Pinjaman Reguler harus antara 1 hingga ${APP_CONFIG.MAX_REGULER_TENOR_MONTHS} bulan.`,
+        null
+      );
+    }
 
     const noPnj = generateEntityId(
-      'PNJ-2026',
+      'PNJ-2024',
       store.pinjaman.map((p) => p.nomor_pinjaman)
     );
     const newLoan: PinjamanContract = {

@@ -1,23 +1,18 @@
 import {
   AddPesertaArisanDTO,
-  AngsuranTransaction,
   ApiResponse,
   ArisanGroup,
   CreateArisanGroupDTO,
+  CreateOperasionalKasDTO,
   CreatePembayaranArisanDTO,
   CreateTabunganEmasDTO,
   CreateUserDTO,
-  KoreksiAngsuranDTO,
-  KoreksiPembayaranArisanDTO,
-  KoreksiSimpananDTO,
-  KoreksiTabunganDTO,
-  KoreksiTabunganEmasDTO,
+  OperasionalKasTransaction,
   PembayaranArisan,
+  PencairanArisan,
   PesertaArisan,
   SHUMeta,
-  SimpananTransaction,
   TabunganEmasTransaction,
-  TabunganTransaction,
   UpdateSHUMetaDTO,
   User,
 } from '../types';
@@ -25,18 +20,13 @@ import { useAppStore } from '../store/useAppStore';
 import {
   calculateGoldGram,
   getMemberEmasBalance,
-  getSimpananRowTotal,
 } from './calculationEngine';
-import {
-  recalculateEmasSnapshots,
-  recalculatePinjamanAndAngsuran,
-  recalculateTabunganSnapshots,
-} from '../store/storeHelpers';
 import {
   formatGram,
   formatRp,
   generateEntityId,
   getCurrentTimestamp,
+  getTodayDateISO,
 } from '../utils/formatters';
 
 function buildResponse<T>(
@@ -114,9 +104,14 @@ export const StubExtendedService = {
 
   async undiPemenangArisan(arisanId: number): Promise<ApiResponse<PesertaArisan>> {
     const store = useAppStore.getState();
-    const candidates = store.peserta_arisan.filter(
-      (p) => Number(p.arisan_id) === Number(arisanId) && p.status === 'Aktif'
+    const group = store.arisan.find((g) => Number(g.id) === Number(arisanId));
+    if (!group) {
+      return buildResponse<PesertaArisan>(false, 404, 'Kelompok arisan tidak ditemukan.', null);
+    }
+    const allGroupParticipants = store.peserta_arisan.filter(
+      (p) => Number(p.arisan_id) === Number(arisanId)
     );
+    const candidates = allGroupParticipants.filter((p) => p.status === 'Aktif');
     if (!candidates.length) {
       return buildResponse<PesertaArisan>(
         false,
@@ -125,9 +120,7 @@ export const StubExtendedService = {
         null
       );
     }
-    const existingWinners = store.peserta_arisan.filter(
-      (p) => Number(p.arisan_id) === Number(arisanId) && p.status === 'Pemenang'
-    ).length;
+    const existingWinners = allGroupParticipants.filter((p) => p.status === 'Pemenang').length;
     const picked = candidates[Math.floor(Math.random() * candidates.length)];
     const winnerRecord: PesertaArisan = {
       ...picked,
@@ -137,12 +130,76 @@ export const StubExtendedService = {
     const nextPeserta = store.peserta_arisan.map((p) =>
       p.id === picked.id ? winnerRecord : p
     );
-    store.updateStoreData({ peserta_arisan: nextPeserta });
+
+    const totalPool = allGroupParticipants.length * Number(group.nominal_iuran);
+    const potongan = Number(group.potongan_arisan || 0);
+    const hadiahBersih = Math.max(0, totalPool - potongan);
+    const newPencairan: PencairanArisan = {
+      id: generateEntityId(
+        'TRX-PAR',
+        (store.pencairan_arisan || []).map((x) => x.id)
+      ),
+      arisan_id: group.id,
+      peserta_arisan_id: winnerRecord.id,
+      anggota_id: winnerRecord.anggota_id,
+      jenis_arisan: group.jenis_arisan,
+      urutan_pemenang: winnerRecord.urutan_pemenang || existingWinners + 1,
+      tanggal_cair: getTodayDateISO(),
+      total_pool: totalPool,
+      potongan_arisan: potongan,
+      nominal_hadiah_bersih: hadiahBersih,
+      metode_bayar: 'Tunai',
+      created_by: store.currentUser.nama,
+    };
+
+    store.updateStoreData({
+      peserta_arisan: nextPeserta,
+      pencairan_arisan: [...(store.pencairan_arisan || []), newPencairan],
+    });
     return buildResponse(
       true,
       200,
-      `Pemenang Ke-${winnerRecord.urutan_pemenang} berhasil diundi!`,
+      `Pemenang Ke-${winnerRecord.urutan_pemenang} diundi! Pencairan ${formatRp(
+        hadiahBersih
+      )} & potongan ${formatRp(potongan)} otomatis masuk Buku Kas.`,
       winnerRecord
+    );
+  },
+
+  async createOperasionalKas(
+    payload: CreateOperasionalKasDTO
+  ): Promise<ApiResponse<OperasionalKasTransaction>> {
+    const store = useAppStore.getState();
+    if (!payload.keterangan.trim() || payload.nominal <= 0) {
+      return buildResponse<OperasionalKasTransaction>(
+        false,
+        422,
+        'Keterangan dan nominal (> Rp 0) wajib diisi.',
+        null
+      );
+    }
+    const newTx: OperasionalKasTransaction = {
+      id: generateEntityId(
+        'TRX-OPR',
+        (store.operasional_kas || []).map((o) => o.id)
+      ),
+      tanggal: payload.tanggal,
+      kategori: payload.kategori,
+      keterangan: payload.keterangan.trim(),
+      nominal: Number(payload.nominal),
+      metode_bayar: payload.metode_bayar,
+      created_by: store.currentUser.nama,
+      is_koreksi: false,
+      koreksi_info: null,
+    };
+    store.updateStoreData({
+      operasional_kas: [...(store.operasional_kas || []), newTx],
+    });
+    return buildResponse(
+      true,
+      201,
+      `${payload.kategori} (${formatRp(payload.nominal)}) otomatis tercatat di Buku Kas & Laporan RAT.`,
+      newTx
     );
   },
 

@@ -1,6 +1,10 @@
 import { BukuKasEntry, UserRole } from '../types';
 
-export function exportLedgerToCSV(ledger: BukuKasEntry[], role: UserRole): void {
+export function exportLedgerToCSV(
+  ledger: BukuKasEntry[],
+  role: UserRole,
+  fileName = 'Laporan_RAT_Koperasi_Maju_Bersama_2026.csv'
+): void {
   const header =
     'Tanggal,ID_Referensi,Modul,Nomor_Anggota,Nama_Anggota,Keterangan,Jenis_Kas,Nominal,Saldo_Berjalan\n';
   const rows = ledger
@@ -16,7 +20,7 @@ export function exportLedgerToCSV(ledger: BukuKasEntry[], role: UserRole): void 
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'Laporan_RAT_Koperasi_Maju_Bersama_2026.csv';
+  link.download = fileName;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

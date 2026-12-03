@@ -1,8 +1,8 @@
 import React from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import {
+  getMemberAllFundBalance,
   getMemberEmasBalance,
-  getMemberTabunganBalance,
   getSimpananRowTotal,
 } from '../../services/calculationEngine';
 import { formatGram, formatRp } from '../../utils/formatters';
@@ -70,9 +70,9 @@ export const MemberHistoryView: React.FC = () => {
         </div>
 
         <div className="p-4 rounded-2xl bg-subtle">
-          <p className="text-xs text-muted">Saldo Tabungan Harian</p>
+          <p className="text-xs text-muted">Saldo Tabungan Bulanan</p>
           <p className="font-mono font-extrabold text-xl text-forest num-strict mt-1">
-            {formatRp(getMemberTabunganBalance(tabungan, selectedMember.id))}
+            {formatRp(getMemberAllFundBalance(tabungan, simpanan, selectedMember.id, 'Tabungan Bulanan'))}
           </p>
         </div>
 

@@ -10,6 +10,7 @@ interface AppHeaderProps {
 export const AppHeader: React.FC<AppHeaderProps> = ({ onQuickTransaction }) => {
   const currentPage = useAppStore((s) => s.currentPage);
   const currentUser = useAppStore((s) => s.currentUser);
+  const tahunBuku = useAppStore((s) => s.shu_meta.tahun_buku);
   const navigateTo = useAppStore((s) => s.navigateTo);
 
   const navConfig = NAV_ITEMS.find((item) => item.id === currentPage) || NAV_ITEMS[0];
@@ -38,7 +39,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ onQuickTransaction }) => {
 
         <div className="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface border border-sage/25 text-xs font-bold text-forest shadow-sm">
           <Calendar className="w-4 h-4 text-sage-dark" />
-          <span>Tahun Buku 2026</span>
+          <span>Tahun Buku {tahunBuku || 2024}</span>
         </div>
 
         {!isKetua && (

@@ -37,7 +37,7 @@ export const MonthlyBillingTab: React.FC = () => {
   };
 
   return (
-    <div className="bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4">
+    <div className="bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4 print:shadow-none print:border-0 print:p-0">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="px-3 py-0.5 rounded-full bg-cream text-forest font-extrabold text-[10px] uppercase">
@@ -58,7 +58,7 @@ export const MonthlyBillingTab: React.FC = () => {
           <button
             type="button"
             onClick={() => window.print()}
-            className="px-4 py-2 rounded-full bg-forest hover:bg-forest-hover text-gold text-xs font-bold flex items-center gap-1.5 transition"
+            className="px-4 py-2 rounded-full bg-forest hover:bg-forest-hover text-gold text-xs font-bold flex items-center gap-1.5 transition print:hidden"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Cetak Tagihan</span>
@@ -76,7 +76,7 @@ export const MonthlyBillingTab: React.FC = () => {
               <th className="py-3 px-3 text-right">Angsuran Reguler</th>
               <th className="py-3 px-3 text-right">Cicilan Sebrakan</th>
               <th className="py-3 px-3 text-right">Total Tagihan</th>
-              <th className="py-3 px-3 text-right">Kirim ke Anggota</th>
+              <th className="py-3 px-3 text-right print:hidden">Kirim ke Anggota</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-sage/10 text-xs">
@@ -110,7 +110,7 @@ export const MonthlyBillingTab: React.FC = () => {
                   <td className="py-3 px-3 text-right font-mono font-extrabold text-forest num-strict">
                     {formatRp(r.totalTagihan)}
                   </td>
-                  <td className="py-3 px-3 text-right space-x-1 whitespace-nowrap">
+                  <td className="py-3 px-3 text-right space-x-1 whitespace-nowrap print:hidden">
                     <button
                       type="button"
                       onClick={() => void handleCopyWA(r)}

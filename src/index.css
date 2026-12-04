@@ -62,19 +62,63 @@
   background: #15370D;
 }
 
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
 @media print {
-  body * {
-    visibility: hidden;
+  html,
+  body {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
-  #printableReceiptArea,
-  #printableReceiptArea * {
-    visibility: visible;
+
+  .print-receipt-stage {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 250mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
-  #printableReceiptArea {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 100%;
+
+  .print-receipt-small-stage {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 188mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-receipt-small-stage #printableReceiptArea {
+    width: 100% !important;
+    max-width: 112mm !important;
+    margin: 0 auto !important;
     box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #printableReceiptArea {
+    width: 100% !important;
+    max-width: 168mm !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 }

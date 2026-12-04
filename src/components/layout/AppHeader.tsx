@@ -17,7 +17,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ onQuickTransaction }) => {
   const isKetua = currentUser.role === 'Ketua';
 
   return (
-    <header className="h-20 px-6 lg:px-8 flex items-center justify-between gap-4 border-b border-sage/15 bg-canvas/90 backdrop-blur-sm sticky top-0 z-20">
+    <header className="h-20 px-6 lg:px-8 flex items-center justify-between gap-4 border-b border-sage/15 bg-canvas/90 backdrop-blur-sm sticky top-0 z-20 print:hidden">
       <div className="min-w-0">
         <h2 className="text-xl lg:text-2xl font-extrabold text-forest tracking-tight truncate">
           {navConfig.title}

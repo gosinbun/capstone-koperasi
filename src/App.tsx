@@ -65,19 +65,19 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-canvas text-ink">
+    <div className="min-h-screen print:min-h-0 flex flex-col bg-canvas print:bg-white text-ink">
       <LoginModal />
       <ToastContainer />
       <AuditTrailModal />
       <FloatingDemoToolbar />
 
-      <div className="flex flex-1 min-h-screen">
+      <div className="flex flex-1 min-h-screen print:min-h-0 print:block">
         <CollapsibleSidebar />
 
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className="flex-1 flex flex-col min-w-0 print:block">
           <AppHeader onQuickTransaction={() => setQuickSimpananOpen(true)} />
           <UIStateBanner />
-          <main className="flex-1 p-6 lg:p-8 space-y-6 max-w-[1600px] w-full mx-auto">
+          <main className="flex-1 p-6 lg:p-8 space-y-6 max-w-[1600px] w-full mx-auto print:p-0 print:m-0 print:max-w-none print:space-y-0">
             {renderPageContent()}
           </main>
         </div>

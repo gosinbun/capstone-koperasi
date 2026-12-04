@@ -16,8 +16,8 @@ export const ReceiptsView: React.FC = () => {
     ledger.find((x) => x.id === selectedReceiptTxId) || ledger[ledger.length - 1];
 
   return (
-    <div className="space-y-5 fade-in">
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="space-y-5 fade-in print:space-y-0">
+      <div className="flex flex-wrap items-center gap-2 print:hidden">
         <button
           type="button"
           onClick={() => setMode('nota_bulanan')}
@@ -45,8 +45,8 @@ export const ReceiptsView: React.FC = () => {
       {mode === 'nota_bulanan' ? (
         <MonthlyMemberReceipt />
       ) : !selected ? null : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-4 bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 print:block">
+      <div className="lg:col-span-4 bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4 print:hidden">
         <h3 className="font-extrabold text-base text-ink">Pilih Transaksi Tersimpan</h3>
         <p className="text-xs text-muted">
           Bukti pembayaran di-generate otomatis dari metadata transaksi tanpa membuat pencatatan
@@ -89,8 +89,8 @@ export const ReceiptsView: React.FC = () => {
         </div>
       </div>
 
-      <div className="lg:col-span-8 space-y-4">
-        <div className="flex justify-end gap-3">
+      <div className="lg:col-span-8 space-y-4 print:space-y-0 print-receipt-stage">
+        <div className="flex justify-end gap-3 print:hidden">
           <button
             type="button"
             onClick={() => window.print()}

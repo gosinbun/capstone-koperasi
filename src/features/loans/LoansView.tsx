@@ -24,8 +24,8 @@ export const LoansView: React.FC = () => {
     'Anggota Tidak Dikenal';
 
   return (
-    <div className="space-y-6 fade-in">
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="space-y-6 fade-in print:space-y-0">
+      <div className="flex flex-wrap items-center gap-2 print:hidden">
         <button
           type="button"
           onClick={() => setActiveTab('kontrak')}

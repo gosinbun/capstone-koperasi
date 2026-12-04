@@ -14,7 +14,7 @@ export const ToastContainer: React.FC = () => {
   };
 
   return (
-    <div className="fixed top-5 right-5 z-50 space-y-2 pointer-events-none">
+    <div className="fixed top-5 right-5 z-50 space-y-2 pointer-events-none print:hidden">
       {toasts.map((t) => (
         <div
           key={t.id}

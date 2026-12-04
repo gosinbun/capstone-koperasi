@@ -66,7 +66,7 @@ export const ReportsView: React.FC = () => {
   };
 
   return (
-    <div className="bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 fade-in space-y-6">
+    <div className="bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 fade-in space-y-6 print:shadow-none print:border-0 print:p-0">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-sage/20">
         <div>
           <span className="px-3 py-0.5 rounded-full bg-gold text-forest font-extrabold text-[10px] uppercase">
@@ -80,7 +80,7 @@ export const ReportsView: React.FC = () => {
             Neraca, dan Laporan Laba/Rugi secara otomatis per tahun buku.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
           <select
             aria-label="Pilih Tahun Buku RAT"
             value={selectedYear}
@@ -112,7 +112,7 @@ export const ReportsView: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 print:hidden">
         {(
           [
             ['arus_kas', 'Rekap Arus Kas 12 Bulan'],

@@ -1,5 +1,5 @@
 import { AppStoreState } from '../types';
-import { MonthlyBillingRow } from '../services/calculationEngine';
+import { getMemberAllFundBalance, MonthlyBillingRow } from '../services/calculationEngine';
 import { formatMonthPeriod, formatRp } from './formatters';
 
 export interface MonthlyMemberNotaSummary {
@@ -16,6 +16,7 @@ export interface MonthlyMemberNotaSummary {
   iuranSosial: number;
   titipanIbuIbu: number;
   angsuranReguler: number;
+  angsuranRegulerKe: number | null;
   bungaReguler: number;
   dendaReguler: number;
   angsuranSebrakan: number;
@@ -25,7 +26,13 @@ export interface MonthlyMemberNotaSummary {
   setoranEmas: number;
   totalSetoran: number;
   pengambilanTabungan: number;
+  pengambilanTabunganBulanan: number;
+  pengambilanSimpananBerjangka: number;
   totalBayarBersih: number;
+  saldoTabunganSebelum: number;
+  sisaSaldoTabungan: number;
+  saldoBerjangkaSebelum: number;
+  sisaSaldoBerjangka: number;
 }
 
 export function normalizeIndonesianWhatsAppPhone(rawPhone: string): string {
@@ -156,6 +163,7 @@ export function buildMonthlyMemberNota(
   const titipanIbuIbu = simpM.reduce((s, x) => s + Number(x.titipan_ibu_ibu || 0), 0);
 
   let angsuranReguler = 0;
+  let angsuranRegulerKe: number | null = null;
   let bungaReguler = 0;
   let dendaReguler = 0;
   let angsuranSebrakan = 0;
@@ -170,6 +178,9 @@ export function buildMonthlyMemberNota(
       dendaSebrakan += a.denda;
     } else {
       angsuranReguler += a.nominal_pokok;
+      if (a.angsuran_ke > 0) {
+        angsuranRegulerKe = Math.max(angsuranRegulerKe || 0, a.angsuran_ke);
+      }
       bungaReguler += a.nominal_bunga;
       dendaReguler += a.denda;
     }
@@ -181,9 +192,42 @@ export function buildMonthlyMemberNota(
   const pengambilanTabungan = tabM
     .filter((t) => t.jenis_transaksi === 'Penarikan')
     .reduce((s, t) => s + t.nominal, 0);
+  const pengambilanTabunganBulanan = tabM
+    .filter(
+      (t) =>
+        t.jenis_transaksi === 'Penarikan' &&
+        (t.sumber_dana || 'Tabungan Bulanan') === 'Tabungan Bulanan'
+    )
+    .reduce((s, t) => s + t.nominal, 0);
+  const pengambilanSimpananBerjangka = tabM
+    .filter(
+      (t) => t.jenis_transaksi === 'Penarikan' && t.sumber_dana === 'Simpanan Berjangka'
+    )
+    .reduce((s, t) => s + t.nominal, 0);
   const setoranEmas = emsM
     .filter((e) => e.jenis_transaksi === 'Setoran')
     .reduce((s, e) => s + e.nilai_konversi_rupiah, 0);
+
+  const simpUpToMonth = state.simpanan.filter(
+    (s) => s.tanggal_transaksi.slice(0, 7) <= monthKey
+  );
+  const tabUpToMonth = state.tabungan.filter(
+    (t) => t.tanggal_transaksi.slice(0, 7) <= monthKey
+  );
+  const sisaSaldoTabungan = getMemberAllFundBalance(
+    tabUpToMonth,
+    simpUpToMonth,
+    memberId,
+    'Tabungan Bulanan'
+  );
+  const sisaSaldoBerjangka = getMemberAllFundBalance(
+    tabUpToMonth,
+    simpUpToMonth,
+    memberId,
+    'Simpanan Berjangka'
+  );
+  const saldoTabunganSebelum = sisaSaldoTabungan + pengambilanTabunganBulanan;
+  const saldoBerjangkaSebelum = sisaSaldoBerjangka + pengambilanSimpananBerjangka;
 
   const totalSetoran =
     arisanReguler +
@@ -217,6 +261,7 @@ export function buildMonthlyMemberNota(
     iuranSosial,
     titipanIbuIbu,
     angsuranReguler,
+    angsuranRegulerKe,
     bungaReguler,
     dendaReguler,
     angsuranSebrakan,
@@ -226,6 +271,12 @@ export function buildMonthlyMemberNota(
     setoranEmas,
     totalSetoran,
     pengambilanTabungan,
+    pengambilanTabunganBulanan,
+    pengambilanSimpananBerjangka,
     totalBayarBersih: totalSetoran - pengambilanTabungan,
+    saldoTabunganSebelum,
+    sisaSaldoTabungan,
+    saldoBerjangkaSebelum,
+    sisaSaldoBerjangka,
   };
 }

@@ -9,7 +9,7 @@ export const UIStateBanner: React.FC = () => {
   if (uiStateMode === 'normal') return null;
 
   return (
-    <div className="px-6 lg:px-8 pt-6">
+    <div className="px-6 lg:px-8 pt-6 print:hidden">
       {uiStateMode === 'loading' && (
         <div className="bg-surface rounded-3xl p-6 border border-sage/30 shadow-ambient space-y-4 fade-in">
           <div className="flex items-center justify-between">

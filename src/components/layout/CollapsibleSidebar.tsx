@@ -57,7 +57,7 @@ export const CollapsibleSidebar: React.FC = () => {
 
   return (
     <aside
-      className={`sidebar-transition ${
+      className={`sidebar-transition print:hidden ${
         sidebarCollapsed ? 'w-[76px]' : 'w-[264px]'
       } bg-surface border-r border-sage/20 flex flex-col shrink-0 select-none z-30 h-screen sticky top-0 self-start overflow-hidden`}
     >

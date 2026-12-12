@@ -27,7 +27,7 @@ export const ReceiptsView: React.FC = () => {
               : 'bg-surface border border-sage/20 text-forest hover:bg-cream/60'
           }`}
         >
-          Nota Bulanan Anggota (Gabungan + WA)
+          Nota Bulanan Anggota
         </button>
         <button
           type="button"

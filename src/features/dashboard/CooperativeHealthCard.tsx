@@ -30,7 +30,7 @@ export const CooperativeHealthCard: React.FC<CooperativeHealthCardProps> = ({
           </div>
           <div>
             <h3 className="font-extrabold text-sm text-ink">
-              Indikator Kesehatan Koperasi (Early Warning Pulse)
+              Indikator Kesehatan Koperasi
             </h3>
           </div>
         </div>

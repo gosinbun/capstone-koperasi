@@ -69,10 +69,7 @@ export const ReportsView: React.FC = () => {
     <div className="bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 fade-in space-y-6 print:shadow-none print:border-0 print:p-0">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-sage/20">
         <div>
-          <span className="px-3 py-0.5 rounded-full bg-gold text-forest font-extrabold text-[10px] uppercase">
-            Rekapitulasi Tahunan RAT
-          </span>
-          <h3 className="font-extrabold text-lg text-forest mt-1">
+          <h3 className="font-extrabold text-lg text-forest">
             Laporan Keuangan & Rekap RAT Tahun Buku {selectedYear}
           </h3>
         </div>

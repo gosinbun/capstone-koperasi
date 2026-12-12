@@ -35,10 +35,7 @@ export const MemberHistoryView: React.FC = () => {
     <div className="bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 fade-in space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-sage/20">
         <div>
-          <span className="px-3 py-0.5 rounded-full bg-gold text-forest font-extrabold text-[10px] uppercase">
-            Riwayat Terpadu Anggota
-          </span>
-          <h3 className="font-extrabold text-lg text-forest mt-1">
+          <h3 className="font-extrabold text-lg text-forest">
             Pilih Anggota untuk Melihat Riwayat 360°
           </h3>
         </div>

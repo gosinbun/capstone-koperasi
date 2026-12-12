@@ -40,10 +40,7 @@ export const MonthlyBillingTab: React.FC = () => {
     <div className="bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4 print:shadow-none print:border-0 print:p-0">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="px-3 py-0.5 rounded-full bg-cream text-forest font-extrabold text-[10px] uppercase">
-            Otomatis + Asisten WhatsApp 1-Klik
-          </span>
-          <h3 className="font-extrabold text-base text-ink mt-1">
+          <h3 className="font-extrabold text-base text-ink">
             Daftar Tagihan Bulanan Anggota — {periodLabel}
           </h3>
         </div>

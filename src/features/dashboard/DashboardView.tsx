@@ -63,22 +63,13 @@ export const DashboardView: React.FC = () => {
               <p className="font-mono font-extrabold text-2xl sm:text-3xl text-cream num-strict mt-1">
                 {formatRp(posisiKasAkhir)}
               </p>
-              <div className="flex items-center justify-between mt-5 pt-3 border-t border-sage/30 text-[11px] font-mono text-gold">
-                <span>BUKU KAS TERPUSAT</span>
-                <span>RAT {activeYear} READY</span>
-              </div>
             </div>
 
-            <div className="mt-4 p-4 rounded-2xl bg-subtle flex items-center justify-between">
-              <div>
-                <p className="text-xs font-semibold text-muted">Total Akumulasi Simpanan</p>
-                <p className="font-mono font-extrabold text-lg text-forest num-strict mt-0.5">
-                  {formatRp(totalSimpanan)}
-                </p>
-              </div>
-              <span className="px-3 py-1 rounded-full bg-forest text-gold font-bold text-xs">
-                +100% Terpusat
-              </span>
+            <div className="mt-4 p-4 rounded-2xl bg-subtle">
+              <p className="text-xs font-semibold text-muted">Total Akumulasi Simpanan</p>
+              <p className="font-mono font-extrabold text-lg text-forest num-strict mt-0.5">
+                {formatRp(totalSimpanan)}
+              </p>
             </div>
           </div>
         </div>
@@ -122,10 +113,7 @@ export const DashboardView: React.FC = () => {
           <div className="bg-cream/65 rounded-3xl p-6 shadow-ambient border border-gold flex-1 flex flex-col justify-between">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-forest text-gold">
-                  Instrumen Emas
-                </span>
-                <h3 className="font-extrabold text-base text-forest mt-1">Saldo Tabungan Emas</h3>
+                <h3 className="font-extrabold text-base text-forest">Saldo Tabungan Emas</h3>
               </div>
               <button
                 type="button"

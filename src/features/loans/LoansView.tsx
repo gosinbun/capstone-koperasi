@@ -46,7 +46,7 @@ export const LoansView: React.FC = () => {
               : 'bg-surface border border-sage/20 text-forest hover:bg-cream/60'
           }`}
         >
-          Tagihan Bulan Ini (Siap Kirim WA)
+          Tagihan Bulan Ini
         </button>
       </div>
 

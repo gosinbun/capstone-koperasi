@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff, Lock, Search, UserPlus } from 'lucide-react';
+import { Eye, EyeOff, Search, UserPlus } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { useDebounce } from '../../hooks/useDebounce';
 import { maskNIK } from '../../utils/formatters';
@@ -48,10 +48,6 @@ export const MembersView: React.FC = () => {
               className="w-full pl-10 pr-4 py-2.5 rounded-full bg-subtle border border-sage/30 text-xs font-semibold text-ink focus:outline-none focus:border-forest"
             />
           </div>
-          <span className="px-3 py-1.5 rounded-full bg-cream text-forest font-bold text-xs flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5" />
-            <span>Privasi: NIK Disensor Otomatis</span>
-          </span>
         </div>
 
         <button

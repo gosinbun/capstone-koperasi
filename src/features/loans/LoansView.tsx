@@ -61,7 +61,7 @@ export const LoansView: React.FC = () => {
               Daftar Kontrak Pinjaman Anggota (Reguler & Sebrakan)
             </h3>
             <p className="text-xs text-muted">
-              Aturan Bisnis US-05: Pengajuan baru ditolak jika anggota berstatus{' '}
+              Ketentuan Pinjaman: Pengajuan baru ditolak jika anggota berstatus{' '}
               <strong>Menunggak</strong>, dan <strong>Pinjaman Sebrakan</strong> hanya dapat
               dicicil maksimal <strong>3 bulan</strong> (pokok + bunga).
             </p>
@@ -150,7 +150,7 @@ export const LoansView: React.FC = () => {
 
       <div className="bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4">
         <h3 className="font-extrabold text-base text-ink">
-          Riwayat Pembayaran Amortisasi Angsuran
+          Riwayat Pembayaran Angsuran
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">

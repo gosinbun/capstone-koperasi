@@ -39,7 +39,7 @@ export const BalanceSheetTab: React.FC<BalanceSheetTabProps> = ({ balanceSheet }
             NERACA KOPERASI MAJU BERSAMA — Per Desember {year}
           </h4>
           <p className="text-xs text-muted">
-            Disusun otomatis dari seluruh transaksi Single-Entry tanpa penjurnalan ulang.
+            Disusun otomatis dari seluruh transaksi tercatat tanpa penjurnalan ulang.
           </p>
         </div>
         <span

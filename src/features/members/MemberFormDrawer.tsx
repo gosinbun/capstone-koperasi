@@ -78,7 +78,7 @@ export const MemberFormDrawer: React.FC<MemberFormDrawerProps> = ({
       title={
         editingMember
           ? `Edit Anggota: ${editingMember.nama_anggota}`
-          : 'Tambah Anggota Koperasi (US-02)'
+          : 'Tambah Anggota Koperasi'
       }
       onClose={onClose}
       footer={
@@ -103,7 +103,7 @@ export const MemberFormDrawer: React.FC<MemberFormDrawerProps> = ({
       <div className="space-y-4 text-xs">
         <div>
           <label className="font-bold text-forest uppercase block mb-1">
-            Nomor Anggota (Unik - BR-01)
+            Nomor Anggota (Unik)
           </label>
           <input
             type="text"
@@ -130,7 +130,7 @@ export const MemberFormDrawer: React.FC<MemberFormDrawerProps> = ({
 
         <div>
           <label className="font-bold text-forest uppercase block mb-1">
-            NIK KTP (16 Digit - Dilindungi UU PDP)
+            NIK KTP (16 Digit)
           </label>
           <input
             type="text"

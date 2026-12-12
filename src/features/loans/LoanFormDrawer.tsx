@@ -75,7 +75,7 @@ export const LoanFormDrawer: React.FC<LoanFormDrawerProps> = ({ isOpen, onClose 
       potongan_administrasi: calc.potonganAdministrasi,
     });
     if (!res.success) {
-      showToast('Pengajuan Ditolak Sistem (US-05)', res.message, 'error');
+      showToast('Pengajuan Ditolak Sistem', res.message, 'error');
       return;
     }
     showToast('Pinjaman Dicairkan', res.message, 'success');
@@ -86,7 +86,7 @@ export const LoanFormDrawer: React.FC<LoanFormDrawerProps> = ({ isOpen, onClose 
     <SlideOverDrawer
       isOpen={isOpen}
       tag="Pencairan Kredit Koperasi"
-      title="Form Pengajuan & Pencairan Pinjaman (US-05)"
+      title="Form Pengajuan & Pencairan Pinjaman"
       onClose={onClose}
       footer={
         <>

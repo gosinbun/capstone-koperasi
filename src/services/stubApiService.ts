@@ -89,7 +89,7 @@ export const StubApiService = {
       return buildResponse<Anggota>(
         false,
         422,
-        'NIK wajib terdiri dari tepat 16 digit angka (UU PDP).',
+        'NIK wajib terdiri dari tepat 16 digit angka.',
         null
       );
     }
@@ -100,7 +100,7 @@ export const StubApiService = {
       return buildResponse<Anggota>(
         false,
         409,
-        `Nomor Anggota ${cleanNo} sudah digunakan (BR-01).`,
+        `Nomor Anggota ${cleanNo} sudah digunakan.`,
         null
       );
     }
@@ -150,7 +150,7 @@ export const StubApiService = {
       return buildResponse<SimpananTransaction>(
         false,
         422,
-        'Transaksi ditolak: Anggota tidak valid atau berstatus nonaktif (UC-06).',
+        'Transaksi ditolak: Anggota tidak valid atau berstatus nonaktif.',
         null
       );
     }
@@ -254,7 +254,7 @@ export const StubApiService = {
       return buildResponse<PinjamanContract>(
         false,
         422,
-        'Anggota ini masih memiliki kontrak pinjaman aktif yang berstatus MENUNGGAK (US-05)!',
+        'Anggota ini masih memiliki kontrak pinjaman aktif yang berstatus MENUNGGAK!',
         null
       );
     }

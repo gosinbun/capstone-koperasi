@@ -31,7 +31,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ onQuickTransaction }) => {
           className="hidden md:flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-surface border border-sage/30 hover:border-forest text-xs font-semibold text-muted shadow-sm transition"
         >
           <Search className="w-4 h-4 text-forest" />
-          <span>Cari Anggota & Riwayat (UC-06)...</span>
+          <span>Cari Anggota & Riwayat...</span>
           <kbd className="px-2 py-0.5 text-[10px] rounded-full bg-subtle text-forest font-mono">
             Klik
           </kbd>

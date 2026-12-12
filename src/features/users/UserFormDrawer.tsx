@@ -35,7 +35,7 @@ export const UserFormDrawer: React.FC<UserFormDrawerProps> = ({ isOpen, onClose 
   return (
     <SlideOverDrawer
       isOpen={isOpen}
-      tag="Otorisasi Sistem (FR-09)"
+      tag="Akun Pengurus"
       title="Tambah Akun Pengurus Baru"
       onClose={onClose}
       footer={

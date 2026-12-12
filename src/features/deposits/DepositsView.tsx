@@ -65,7 +65,7 @@ export const DepositsView: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-extrabold text-base text-ink">
-              Mutasi Setoran & Penarikan Tabungan Bulanan (US-04)
+              Mutasi Setoran & Penarikan Tabungan Bulanan
             </h3>
             <p className="text-xs text-muted">
               Pencatatan mutasi tabungan bulanan anggota per periode pertemuan. Sistem otomatis
@@ -109,7 +109,7 @@ export const DepositsView: React.FC = () => {
                 <th className="py-3 px-3">Anggota</th>
                 <th className="py-3 px-3">Jenis Mutasi</th>
                 <th className="py-3 px-3 text-right">Nominal Transaksi</th>
-                <th className="py-3 px-3 text-right">Snapshot Sisa Saldo</th>
+                <th className="py-3 px-3 text-right">Sisa Saldo</th>
                 <th className="py-3 px-3 text-right">Aksi</th>
               </tr>
             </thead>

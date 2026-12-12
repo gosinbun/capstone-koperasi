@@ -17,7 +17,7 @@ export const MonthlyCashbookTable: React.FC<MonthlyCashbookTableProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="font-extrabold text-base text-ink">
-            Buku Kas Periode {summary?.monthLabel} (Single-Entry)
+            Buku Kas Periode {summary?.monthLabel}
           </h3>
           <p className="text-xs text-muted">
             Hanya menampilkan mutasi kas pada bulan {summary?.monthLabel} dengan saldo pindahan
@@ -60,7 +60,7 @@ export const MonthlyCashbookTable: React.FC<MonthlyCashbookTableProps> = ({
                     <span>{row.keterangan} — </span>
                     <strong>
                       {isKetua
-                        ? `Anggota Terproteksi (US-11) • ${row.nomor_anggota}`
+                        ? `Anggota Terproteksi • ${row.nomor_anggota}`
                         : row.anggota}
                     </strong>
                     {row.is_koreksi && (

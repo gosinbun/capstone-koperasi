@@ -29,11 +29,10 @@ export const UsersView: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="font-extrabold text-base text-ink">
-            Daftar Akun Pengurus Koperasi (Tabel Users)
+            Daftar Akun Pengurus Koperasi
           </h3>
           <p className="text-xs text-muted">
-            Pemisahan otoritas tegas antara Bendahara (Operasional) dan Ketua (Executive
-            Monitoring).
+            Pengaturan hak akses antara Bendahara (Operasional) dan Ketua (Pemantauan).
           </p>
         </div>
         <button

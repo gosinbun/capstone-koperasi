@@ -159,13 +159,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
     if (nextUser.role === 'Ketua') {
       get().showToast(
         'Peran Beralih ke KETUA',
-        'Mode Pemantauan Eksekutif aktif. Input transaksi & rincian individu dibatasi (US-11).',
+        'Mode Pemantauan Ketua aktif. Input transaksi & rincian identitas anggota dibatasi.',
         'warning'
       );
     } else {
       get().showToast(
         'Peran Beralih ke BENDAHARA',
-        'Akses penuh operasional, pencatatan Single-Entry & Koreksi Transaksi aktif.',
+        'Akses penuh operasional, pencatatan & koreksi transaksi aktif.',
         'success'
       );
     }
@@ -227,7 +227,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
     savePersistedState(get());
     get().showToast(
       'Data Demo Direset',
-      'Seluruh transaksi Single-Entry berhasil dikembalikan ke kondisi awal.',
+      'Seluruh data transaksi berhasil dikembalikan ke kondisi awal.',
       'success'
     );
   },

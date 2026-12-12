@@ -20,7 +20,7 @@ export const AuditTrailModal: React.FC = () => {
             </span>
             <div>
               <h4 className="font-extrabold text-base text-forest">
-                Jejak Audit Koreksi Transaksi (US-10)
+                Jejak Audit Koreksi Transaksi
               </h4>
               <p className="text-xs text-muted">
                 Perbandingan nilai sebelum & sesudah koreksi oleh Bendahara

@@ -35,7 +35,7 @@ export const LoginModal: React.FC = () => {
     setErrorMsg('');
     setLoginModalOpen(false);
     showToast(
-      'Autentikasi Berhasil (FR-01)',
+      'Masuk Berhasil',
       `Selamat datang kembali, ${res.data.nama} (${res.data.role}).`,
       'success'
     );
@@ -66,8 +66,7 @@ export const LoginModal: React.FC = () => {
         </div>
 
         <p className="text-sm text-muted mb-6">
-          Sistem Informasi Terpusat berbasis <strong>Single-Entry Ledger</strong>. Silakan masuk
-          sesuai peran pengurus.
+          Sistem Informasi Terpusat Koperasi Maju Bersama. Silakan masuk sesuai peran pengurus.
         </p>
 
         <div className="grid grid-cols-2 gap-3 mb-5">
@@ -85,7 +84,7 @@ export const LoginModal: React.FC = () => {
               <ShieldCheck className="w-4 h-4 text-forest" />
             </div>
             <p className="font-bold text-sm text-ink mt-1">Bendahara</p>
-            <p className="text-[11px] text-muted">Full CRUD, Input & Koreksi</p>
+            <p className="text-[11px] text-muted">Kelola Data, Input & Koreksi</p>
           </button>
 
           <button
@@ -102,7 +101,7 @@ export const LoginModal: React.FC = () => {
               <Eye className="w-4 h-4 text-sage-dark" />
             </div>
             <p className="font-bold text-sm text-ink mt-1">Ketua Koperasi</p>
-            <p className="text-[11px] text-muted">Monitoring & Agregat RAT</p>
+            <p className="text-[11px] text-muted">Pantau Keuangan & Laporan RAT</p>
           </button>
         </div>
 
@@ -144,7 +143,7 @@ export const LoginModal: React.FC = () => {
             className="w-full py-3.5 rounded-full bg-forest hover:bg-forest-hover text-gold font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
           >
             <LogIn className="w-4 h-4" />
-            <span>Masuk ke Sistem (FR-01)</span>
+            <span>Masuk ke Sistem</span>
           </button>
         </form>
       </div>

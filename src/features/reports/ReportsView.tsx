@@ -60,7 +60,7 @@ export const ReportsView: React.FC = () => {
     );
     showToast(
       `Ekspor Laporan RAT ${selectedYear} Berhasil`,
-      `Berkas CSV/Excel rekap tahunan ${selectedYear} berhasil diunduh (US-12).`,
+      `Berkas CSV/Excel rekap tahunan ${selectedYear} berhasil diunduh.`,
       'success'
     );
   };
@@ -70,7 +70,7 @@ export const ReportsView: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-sage/20">
         <div>
           <span className="px-3 py-0.5 rounded-full bg-gold text-forest font-extrabold text-[10px] uppercase">
-            Rekapitulasi Tahunan RAT (US-12)
+            Rekapitulasi Tahunan RAT
           </span>
           <h3 className="font-extrabold text-lg text-forest mt-1">
             Laporan Keuangan & Rekap RAT Tahun Buku {selectedYear}

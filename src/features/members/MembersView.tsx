@@ -50,7 +50,7 @@ export const MembersView: React.FC = () => {
           </div>
           <span className="px-3 py-1.5 rounded-full bg-cream text-forest font-bold text-xs flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5" />
-            <span>UU PDP: NIK Disensor Default</span>
+            <span>Privasi: NIK Disensor Otomatis</span>
           </span>
         </div>
 
@@ -70,7 +70,7 @@ export const MembersView: React.FC = () => {
             <tr className="border-b border-sage/20 text-[11px] font-extrabold uppercase text-sage-dark">
               <th className="py-3.5 px-3">Nomor Anggota</th>
               <th className="py-3.5 px-3">Nama Lengkap</th>
-              <th className="py-3.5 px-3">NIK (UU PDP Protected)</th>
+              <th className="py-3.5 px-3">NIK (Disensor)</th>
               <th className="py-3.5 px-3">Alamat & Telepon</th>
               <th className="py-3.5 px-3">Tgl Gabung</th>
               <th className="py-3.5 px-3">Status</th>

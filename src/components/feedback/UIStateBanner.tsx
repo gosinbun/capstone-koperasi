@@ -14,7 +14,7 @@ export const UIStateBanner: React.FC = () => {
         <div className="bg-surface rounded-3xl p-6 border border-sage/30 shadow-ambient space-y-4 fade-in">
           <div className="flex items-center justify-between">
             <span className="text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-cream text-forest">
-              Simulasi UI State: Loading Skeleton
+              Simulasi Tampilan: Memuat Data
             </span>
             <button
               type="button"
@@ -38,11 +38,10 @@ export const UIStateBanner: React.FC = () => {
             <Inbox className="w-7 h-7" />
           </div>
           <h4 className="font-extrabold text-base text-forest">
-            Simulasi Empty State (Belum Ada Transaksi Tercatat)
+            Simulasi Data Kosong (Belum Ada Transaksi)
           </h4>
           <p className="text-xs text-muted max-w-md mx-auto mt-1">
-            State ini ditampilkan ketika modul koperasi belum memiliki entri pada periode yang
-            dipilih.
+            Tampilan ini muncul ketika belum ada transaksi pada periode yang dipilih.
           </p>
           <button
             type="button"
@@ -62,7 +61,7 @@ export const UIStateBanner: React.FC = () => {
             </div>
             <div>
               <h4 className="font-extrabold text-sm text-rose-900">
-                Simulasi Error / Guardrail Validasi Sistem (NFR-03)
+                Simulasi Peringatan Validasi Sistem
               </h4>
               <p className="text-xs text-rose-800">
                 Contoh penolakan sistem: Penarikan melebihi sisa saldo berjalan atau pengajuan

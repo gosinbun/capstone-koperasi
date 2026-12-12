@@ -97,11 +97,11 @@ export const ArisanPaymentDrawer: React.FC<ArisanPaymentDrawerProps> = ({
   return (
     <SlideOverDrawer
       isOpen={isOpen}
-      tag={editingTx ? 'Koreksi Iuran Arisan (US-10)' : 'Iuran Arisan Warga'}
+      tag={editingTx ? 'Koreksi Iuran Arisan' : 'Iuran Arisan Warga'}
       title={
         editingTx
           ? `Koreksi Iuran: ${editingTx.id}`
-          : 'Catat Pembayaran Iuran Arisan (US-06)'
+          : 'Catat Pembayaran Iuran Arisan'
       }
       onClose={onClose}
       footer={
@@ -188,7 +188,7 @@ export const ArisanPaymentDrawer: React.FC<ArisanPaymentDrawerProps> = ({
         {editingTx && (
           <div className="p-3.5 rounded-2xl bg-cream/70 border border-gold">
             <label className="font-extrabold text-forest uppercase block mb-1">
-              Alasan Koreksi (US-10)
+              Alasan Koreksi
             </label>
             <input
               type="text"

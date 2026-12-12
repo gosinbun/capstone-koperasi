@@ -71,7 +71,7 @@ export const DepositsFormDrawer: React.FC<DepositsFormDrawerProps> = ({
         reason,
       });
       if (!res.success) {
-        showToast('Koreksi Ditolak (US-04)', res.message, 'error');
+        showToast('Koreksi Ditolak', res.message, 'error');
         return;
       }
       showToast('Koreksi Tabungan Berhasil', res.message, 'success');
@@ -88,7 +88,7 @@ export const DepositsFormDrawer: React.FC<DepositsFormDrawerProps> = ({
       nominal: Number(nominal) || 0,
     });
     if (!res.success) {
-      showToast('Penarikan Diblokir (US-04)', res.message, 'error');
+      showToast('Penarikan Diblokir', res.message, 'error');
       return;
     }
     showToast('Mutasi Tabungan Tersimpan', res.message, 'success');
@@ -98,11 +98,11 @@ export const DepositsFormDrawer: React.FC<DepositsFormDrawerProps> = ({
   return (
     <SlideOverDrawer
       isOpen={isOpen}
-      tag={editingTx ? 'Koreksi Tabungan Bulanan' : 'Single-Entry Tabungan Bulanan'}
+      tag={editingTx ? 'Koreksi Tabungan Bulanan' : 'Tabungan Bulanan'}
       title={
         editingTx
           ? `Koreksi Tabungan Bulanan: ${editingTx.id}`
-          : 'Catat Setoran / Penarikan Dana Anggota (US-04)'
+          : 'Catat Setoran / Penarikan Dana Anggota'
       }
       onClose={onClose}
       footer={
@@ -174,7 +174,7 @@ export const DepositsFormDrawer: React.FC<DepositsFormDrawerProps> = ({
 
         {editingTx && (
           <div className="p-3.5 rounded-2xl bg-cream/70 border border-gold">
-            <label className="font-extrabold text-forest uppercase block mb-1">Alasan Koreksi (US-10)</label>
+            <label className="font-extrabold text-forest uppercase block mb-1">Alasan Koreksi</label>
             <input type="text" value={reason} onChange={(e) => setReason(e.target.value)} required className="w-full px-3 py-2 rounded-xl border border-forest/30 bg-surface font-semibold text-ink" />
           </div>
         )}

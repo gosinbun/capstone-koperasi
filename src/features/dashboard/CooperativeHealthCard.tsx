@@ -98,7 +98,7 @@ export const CooperativeHealthCard: React.FC<CooperativeHealthCardProps> = ({
               {health.isBalanceSheetBalanced ? 'Neraca Seimbang ✓' : 'Perlu Cek Neraca'}
             </p>
             <p className="text-[11px] text-muted mt-0.5">
-              {health.correctedTxCount} transaksi berjejak audit koreksi (US-10)
+              {health.correctedTxCount} transaksi berjejak audit koreksi
             </p>
           </div>
           <span

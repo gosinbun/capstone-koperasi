@@ -102,7 +102,7 @@ export const InstallmentFormDrawer: React.FC<InstallmentFormDrawerProps> = ({
   return (
     <SlideOverDrawer
       isOpen={isOpen}
-      tag={editingTx ? 'Koreksi Angsuran (US-10)' : 'Amortisasi Kredit'}
+      tag={editingTx ? 'Koreksi Angsuran' : 'Angsuran Pinjaman'}
       title={
         editingTx
           ? `Koreksi Angsuran: ${editingTx.id}`
@@ -209,7 +209,7 @@ export const InstallmentFormDrawer: React.FC<InstallmentFormDrawerProps> = ({
         {editingTx && (
           <div className="p-3.5 rounded-2xl bg-cream/70 border border-gold">
             <label className="font-extrabold text-forest uppercase block mb-1">
-              Alasan Koreksi (US-10)
+              Alasan Koreksi
             </label>
             <input
               type="text"

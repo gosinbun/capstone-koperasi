@@ -21,7 +21,7 @@ export function formatExecutiveMemberName(
   role: UserRole
 ): string {
   if (role === 'Ketua') {
-    return `Anggota Terproteksi (US-11) • ${anggota.nomor_anggota}`;
+    return `Anggota Terproteksi • ${anggota.nomor_anggota}`;
   }
   return anggota.nama_anggota;
 }

@@ -49,8 +49,7 @@ export const ReceiptsView: React.FC = () => {
       <div className="lg:col-span-4 bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4 print:hidden">
         <h3 className="font-extrabold text-base text-ink">Pilih Transaksi Tersimpan</h3>
         <p className="text-xs text-muted">
-          Bukti pembayaran di-generate otomatis dari metadata transaksi tanpa membuat pencatatan
-          ganda (BR-12).
+          Bukti pembayaran dibuat otomatis dari data transaksi tersimpan tanpa pencatatan ganda.
         </p>
         <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
           {ledger
@@ -97,7 +96,7 @@ export const ReceiptsView: React.FC = () => {
             className="px-5 py-2.5 rounded-full bg-forest hover:bg-forest-hover text-gold text-xs font-bold flex items-center gap-2 shadow-sm transition"
           >
             <Printer className="w-4 h-4" />
-            <span>Cetak Kwitansi / Simpan PDF (US-09)</span>
+            <span>Cetak Kwitansi / Simpan PDF</span>
           </button>
         </div>
 
@@ -157,7 +156,7 @@ export const ReceiptsView: React.FC = () => {
 
           <div className="flex items-center justify-between pt-4 border-t border-sage/20 text-xs text-muted">
             <div>
-              <p>Dicetak otomatis melalui Sistem Single-Entry Koperasi Maju Bersama.</p>
+              <p>Dicetak otomatis melalui Sistem Koperasi Maju Bersama.</p>
               <p className="font-mono text-[11px]">
                 Status Verifikasi: SAH & TERCATAT DI BUKU KAS
               </p>

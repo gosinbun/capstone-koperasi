@@ -19,12 +19,12 @@ export const DashboardRecentMutations: React.FC<DashboardRecentMutationsProps> =
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="font-extrabold text-base text-ink">
-            Jurnal Mutasi Terakhir (Single-Entry Stream)
+            Jurnal Mutasi Terakhir
           </h3>
           <p className="text-xs text-muted">
             {isKetua
-              ? 'Mode Eksekutif Ketua (US-11): Nama individu disamarkan untuk melindungi privasi transaksi anggota.'
-              : 'Seluruh mutasi langsung terkonsolidasi ke Buku Kas dan Kwitansi PDF.'}
+              ? 'Mode Pemantauan Ketua: Nama individu disamarkan untuk melindungi privasi transaksi anggota.'
+              : 'Seluruh mutasi langsung terkonsolidasi ke Buku Kas dan Bukti Pembayaran.'}
           </p>
         </div>
         <button
@@ -57,7 +57,7 @@ export const DashboardRecentMutations: React.FC<DashboardRecentMutationsProps> =
                 <td className="py-3.5 px-3 font-bold text-ink">
                   {isKetua ? (
                     <span className="px-2.5 py-1 rounded-full bg-subtle text-muted font-mono text-[11px]">
-                      Anggota Terproteksi (US-11) • {item.nomor_anggota}
+                      Anggota Terproteksi • {item.nomor_anggota}
                     </span>
                   ) : (
                     item.anggota

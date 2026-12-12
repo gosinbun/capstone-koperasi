@@ -40,7 +40,7 @@ export const DashboardView: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="font-extrabold text-base text-ink">Posisi Kas Utama</h3>
-                <p className="text-xs text-muted">Saldo Buku Kas Terintegrasi (Single-Entry)</p>
+                <p className="text-xs text-muted">Saldo Buku Kas Terintegrasi</p>
               </div>
               <button
                 type="button"
@@ -65,7 +65,7 @@ export const DashboardView: React.FC = () => {
                 {formatRp(posisiKasAkhir)}
               </p>
               <div className="flex items-center justify-between mt-5 pt-3 border-t border-sage/30 text-[11px] font-mono text-gold">
-                <span>SINGLE-ENTRY LEDGER</span>
+                <span>BUKU KAS TERPUSAT</span>
                 <span>RAT {activeYear} READY</span>
               </div>
             </div>

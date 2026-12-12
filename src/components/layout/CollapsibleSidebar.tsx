@@ -151,7 +151,7 @@ export const CollapsibleSidebar: React.FC = () => {
           <button
             type="button"
             onClick={() => setLoginModalOpen(true)}
-            title="Keluar / Ganti Akun (FR-02)"
+            title="Keluar / Ganti Akun"
             className="w-8 h-8 rounded-full hover:bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 transition"
           >
             <LogOut className="w-4 h-4" />

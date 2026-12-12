@@ -91,7 +91,7 @@ export const GoldFormDrawer: React.FC<GoldFormDrawerProps> = ({
   return (
     <SlideOverDrawer
       isOpen={isOpen}
-      tag={editingTx ? 'Koreksi Emas (US-10)' : 'Konversi Mulia (US-07)'}
+      tag={editingTx ? 'Koreksi Tabungan Emas' : 'Tabungan Emas'}
       title={
         editingTx
           ? `Koreksi Tabungan Emas: ${editingTx.id}`
@@ -224,7 +224,7 @@ export const GoldFormDrawer: React.FC<GoldFormDrawerProps> = ({
         {editingTx && (
           <div className="p-3.5 rounded-2xl bg-cream/70 border border-gold">
             <label className="font-extrabold text-forest uppercase block mb-1">
-              Alasan Koreksi (US-10)
+              Alasan Koreksi
             </label>
             <input
               type="text"

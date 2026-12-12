@@ -91,7 +91,7 @@ export const SHUFormDrawer: React.FC<SHUFormDrawerProps> = ({ isOpen, onClose })
     <SlideOverDrawer
       isOpen={isOpen}
       tag="Parameter 7 Pos RAT"
-      title="Pengaturan Laba & Alokasi SHU (US-08)"
+      title="Pengaturan Laba & Alokasi SHU"
       onClose={onClose}
       footer={
         <>

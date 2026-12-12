@@ -93,7 +93,7 @@ export const SavingsFormDrawer: React.FC<SavingsFormDrawerProps> = ({
         showToast('Koreksi Ditolak', res.message, 'error');
         return;
       }
-      showToast('Koreksi Transaksi Tersimpan (US-10)', res.message, 'success');
+      showToast('Koreksi Transaksi Tersimpan', res.message, 'success');
       onClose();
       return;
     }
@@ -114,14 +114,14 @@ export const SavingsFormDrawer: React.FC<SavingsFormDrawerProps> = ({
       showToast('Simpanan Ditolak', res.message, 'error');
       return;
     }
-    showToast('Simpanan Tercatat (Single-Entry)', res.message, 'success');
+    showToast('Simpanan Tercatat', res.message, 'success');
     onClose();
   };
 
   return (
     <SlideOverDrawer
       isOpen={isOpen}
-      tag={editingTx ? 'Prosedur Koreksi Transaksi (US-10)' : 'Single-Entry Simpanan'}
+      tag={editingTx ? 'Koreksi Simpanan' : 'Simpanan Anggota'}
       title={editingTx ? `Koreksi Simpanan: ${editingTx.id}` : 'Catat Setoran Simpanan & Sosial'}
       onClose={onClose}
       footer={
@@ -130,7 +130,7 @@ export const SavingsFormDrawer: React.FC<SavingsFormDrawerProps> = ({
             Batal
           </button>
           <button type="button" onClick={handleSave} className="px-6 py-2.5 rounded-full bg-forest hover:bg-forest-hover text-gold text-xs font-bold transition">
-            {editingTx ? 'Simpan Koreksi & Perbarui Buku Kas' : 'Simpan Transaksi Single-Entry'}
+            {editingTx ? 'Simpan Koreksi & Perbarui Buku Kas' : 'Simpan Setoran'}
           </button>
         </>
       }
@@ -216,7 +216,7 @@ export const SavingsFormDrawer: React.FC<SavingsFormDrawerProps> = ({
 
         {editingTx && (
           <div className="p-3.5 rounded-2xl bg-cream/70 border border-gold">
-            <label className="font-extrabold text-forest uppercase block mb-1">Alasan Koreksi (US-10)</label>
+            <label className="font-extrabold text-forest uppercase block mb-1">Alasan Koreksi</label>
             <input type="text" value={reason} onChange={(e) => setReason(e.target.value)} required className="w-full px-3 py-2 rounded-xl border border-forest/30 bg-surface font-semibold text-ink" />
           </div>
         )}

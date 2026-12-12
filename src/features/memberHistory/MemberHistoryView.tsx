@@ -36,7 +36,7 @@ export const MemberHistoryView: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-sage/20">
         <div>
           <span className="px-3 py-0.5 rounded-full bg-gold text-forest font-extrabold text-[10px] uppercase">
-            Dependensi Wajib UC-06
+            Riwayat Terpadu Anggota
           </span>
           <h3 className="font-extrabold text-lg text-forest mt-1">
             Pilih Anggota untuk Melihat Riwayat 360°
@@ -50,7 +50,7 @@ export const MemberHistoryView: React.FC = () => {
           {anggota.map((a) => (
             <option key={a.id} value={a.id}>
               {a.nomor_anggota} —{' '}
-              {isKetua ? 'Anggota Terproteksi (US-11)' : a.nama_anggota} ({a.status})
+              {isKetua ? 'Anggota Terproteksi' : a.nama_anggota} ({a.status})
             </option>
           ))}
         </select>
@@ -62,10 +62,10 @@ export const MemberHistoryView: React.FC = () => {
             {selectedMember.nomor_anggota}
           </p>
           <p className="font-extrabold text-base text-surface mt-0.5">
-            {isKetua ? 'Anggota Terproteksi (US-11)' : selectedMember.nama_anggota}
+            {isKetua ? 'Anggota Terproteksi' : selectedMember.nama_anggota}
           </p>
           <p className="text-xs text-sage-light mt-1">
-            {isKetua ? 'Data Alamat & NIK Dilindungi UU PDP' : selectedMember.alamat}
+            {isKetua ? 'Data Alamat & NIK Disamarkan' : selectedMember.alamat}
           </p>
         </div>
 

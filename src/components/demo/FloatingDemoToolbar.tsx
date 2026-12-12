@@ -60,10 +60,10 @@ export const FloatingDemoToolbar: React.FC = () => {
             }}
             className="px-2.5 py-1.5 rounded-full bg-forest-light text-cream font-semibold border border-gold/40 focus:outline-none text-[11px]"
           >
-            <option value="normal">State: Normal (Live Data)</option>
-            <option value="loading">State: Loading Skeleton</option>
-            <option value="empty">State: Empty Data</option>
-            <option value="error">State: Validasi / Error</option>
+            <option value="normal">Tampilan: Normal</option>
+            <option value="loading">Tampilan: Memuat Data</option>
+            <option value="empty">Tampilan: Data Kosong</option>
+            <option value="error">Tampilan: Peringatan Error</option>
           </select>
 
           <button

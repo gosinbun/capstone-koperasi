@@ -38,9 +38,6 @@ export const BalanceSheetTab: React.FC<BalanceSheetTabProps> = ({ balanceSheet }
           <h4 className="font-extrabold text-sm text-forest">
             NERACA KOPERASI MAJU BERSAMA — Per Desember {year}
           </h4>
-          <p className="text-xs text-muted">
-            Disusun otomatis dari seluruh transaksi tercatat tanpa penjurnalan ulang.
-          </p>
         </div>
         <span
           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold ${

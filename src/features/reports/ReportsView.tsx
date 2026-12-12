@@ -75,10 +75,6 @@ export const ReportsView: React.FC = () => {
           <h3 className="font-extrabold text-lg text-forest mt-1">
             Laporan Keuangan & Rekap RAT Tahun Buku {selectedYear}
           </h3>
-          <p className="text-xs text-muted">
-            Buku Kas dicatat per bulan, sedangkan Laporan RAT ini menyajikan Arus Kas 12 Bulan,
-            Neraca, dan Laporan Laba/Rugi secara otomatis per tahun buku.
-          </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 print:hidden">
           <select

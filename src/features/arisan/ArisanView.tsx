@@ -144,9 +144,6 @@ export const ArisanView: React.FC = () => {
             <h3 className="font-extrabold text-base text-ink">
               Riwayat Setoran Iuran Arisan (Reguler & Emas)
             </h3>
-            <p className="text-xs text-muted">
-              Setiap pembayaran iuran otomatis tercatat ke Buku Kas dan siap dicetak kwitansinya.
-            </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <select

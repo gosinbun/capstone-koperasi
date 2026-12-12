@@ -19,10 +19,6 @@ export const MonthlyCashbookTable: React.FC<MonthlyCashbookTableProps> = ({
           <h3 className="font-extrabold text-base text-ink">
             Buku Kas Periode {summary?.monthLabel}
           </h3>
-          <p className="text-xs text-muted">
-            Hanya menampilkan mutasi kas pada bulan {summary?.monthLabel} dengan saldo pindahan
-            otomatis dari bulan sebelumnya.
-          </p>
         </div>
         <span className="px-3.5 py-1.5 rounded-full bg-cream text-forest font-extrabold text-xs">
           {summary?.txCount || 0} Mutasi Bulan Ini

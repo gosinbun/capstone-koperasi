@@ -40,7 +40,6 @@ export const DashboardView: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="font-extrabold text-base text-ink">Posisi Kas Utama</h3>
-                <p className="text-xs text-muted">Saldo Buku Kas Terintegrasi</p>
               </div>
               <button
                 type="button"
@@ -92,7 +91,6 @@ export const DashboardView: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-extrabold text-base text-ink">Arus Kas Masuk vs Keluar</h3>
-                <p className="text-xs text-muted">Mutasi Kas Koperasi (Juta Rupiah)</p>
               </div>
             </div>
             <div className="flex items-center gap-1 bg-subtle p-1 rounded-full text-xs font-bold">
@@ -199,15 +197,12 @@ export const DashboardView: React.FC = () => {
 
         <div className="lg:col-span-4 bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center justify-between mb-4">
               <h3 className="font-extrabold text-base text-ink">Kesehatan Koperasi & RAT</h3>
               <span className="px-2.5 py-1 rounded-full bg-cream text-forest font-extrabold text-xs">
                 {anggotaAktif} Anggota Aktif
               </span>
             </div>
-            <p className="text-xs text-muted mb-4">
-              Komposisi portofolio dana kelolaan Koperasi Maju Bersama.
-            </p>
             <PortfolioDoughnutChart
               totalSimpanan={totalSimpanan}
               totalTabungan={totalTabungan}

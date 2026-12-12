@@ -48,9 +48,6 @@ export const ReceiptsView: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 print:block">
       <div className="lg:col-span-4 bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4 print:hidden">
         <h3 className="font-extrabold text-base text-ink">Pilih Transaksi Tersimpan</h3>
-        <p className="text-xs text-muted">
-          Bukti pembayaran dibuat otomatis dari data transaksi tersimpan tanpa pencatatan ganda.
-        </p>
         <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
           {ledger
             .slice()

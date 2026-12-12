@@ -67,10 +67,6 @@ export const DepositsView: React.FC = () => {
             <h3 className="font-extrabold text-base text-ink">
               Mutasi Setoran & Penarikan Tabungan Bulanan
             </h3>
-            <p className="text-xs text-muted">
-              Pencatatan mutasi tabungan bulanan anggota per periode pertemuan. Sistem otomatis
-              memblokir penarikan apabila saldo berjalan tidak mencukupi.
-            </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <select

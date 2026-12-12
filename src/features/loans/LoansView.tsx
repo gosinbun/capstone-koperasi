@@ -60,11 +60,6 @@ export const LoansView: React.FC = () => {
             <h3 className="font-extrabold text-base text-ink">
               Daftar Kontrak Pinjaman Anggota (Reguler & Sebrakan)
             </h3>
-            <p className="text-xs text-muted">
-              Ketentuan Pinjaman: Pengajuan baru ditolak jika anggota berstatus{' '}
-              <strong>Menunggak</strong>, dan <strong>Pinjaman Sebrakan</strong> hanya dapat
-              dicicil maksimal <strong>3 bulan</strong> (pokok + bunga).
-            </p>
           </div>
           <div className="flex items-center gap-2">
             <button

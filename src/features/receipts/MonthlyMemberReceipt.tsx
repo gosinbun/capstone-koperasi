@@ -86,10 +86,6 @@ export const MonthlyMemberReceipt: React.FC = () => {
 
       <div className="lg:col-span-4 bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4 print:hidden self-start">
         <h3 className="font-extrabold text-base text-ink">Pilih Anggota & Bulan</h3>
-        <p className="text-xs text-muted">
-          Merangkum seluruh transaksi anggota dalam satu bulan menjadi 1 lembar Nota Kecil resmi
-          koperasi (ukuran 5×8 inci / 127×203 mm) beserta rincian sisa tabungan.
-        </p>
         <div className="space-y-3 text-xs">
           <div>
             <label className="font-bold text-forest uppercase block mb-1">Periode Bulan</label>

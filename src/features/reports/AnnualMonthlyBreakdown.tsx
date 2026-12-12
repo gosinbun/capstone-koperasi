@@ -25,9 +25,6 @@ export const AnnualMonthlyBreakdown: React.FC<AnnualMonthlyBreakdownProps> = ({
           <h4 className="font-extrabold text-sm text-forest">
             Rekapitulasi Buku Kas Bulanan Menuju Laporan RAT Tahun {year}
           </h4>
-          <p className="text-xs text-muted">
-            Konsolidasi otomatis 12 periode buku kas bulanan menjadi pertanggungjawaban tahunan RAT.
-          </p>
         </div>
         <span className="px-3 py-1 rounded-full bg-cream text-forest font-extrabold text-xs">
           {totalTx} Transaksi Tahun {year}

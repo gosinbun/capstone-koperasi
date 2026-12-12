@@ -46,10 +46,6 @@ export const MonthlyBillingTab: React.FC = () => {
           <h3 className="font-extrabold text-base text-ink mt-1">
             Daftar Tagihan Bulanan Anggota — {periodLabel}
           </h3>
-          <p className="text-xs text-muted">
-            Otomatis menjumlahkan Simpanan Wajib, Iuran Sosial, Arisan, dan Cicilan Pinjaman aktif
-            tiap anggota menjelang pertemuan bulanan.
-          </p>
         </div>
         <div className="flex items-center gap-2">
           <span className="px-4 py-2 rounded-full bg-subtle font-mono font-extrabold text-xs text-forest num-strict">

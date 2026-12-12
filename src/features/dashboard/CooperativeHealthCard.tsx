@@ -32,9 +32,6 @@ export const CooperativeHealthCard: React.FC<CooperativeHealthCardProps> = ({
             <h3 className="font-extrabold text-sm text-ink">
               Indikator Kesehatan Koperasi (Early Warning Pulse)
             </h3>
-            <p className="text-xs text-muted">
-              Pemantauan otomatis likuiditas kas, kolektibilitas pinjaman, dan integritas Neraca.
-            </p>
           </div>
         </div>
         <div className="flex items-center gap-2">

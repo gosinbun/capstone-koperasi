@@ -25,12 +25,8 @@ export const MonthlyLedgerSummaryTable: React.FC<MonthlyLedgerSummaryTableProps>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="font-extrabold text-base text-ink">
-            Buku Besar (Ledger) Tahun Buku {year} — Dipisahkan per Bulan
+            Buku Besar Tahun Buku {year} — Dipisahkan per Bulan
           </h3>
-          <p className="text-xs text-muted">
-            Ringkasan 12 buku kas bulanan tahun {year}. Klik tombol rincian pada bulan tertentu
-            untuk membuka jurnal transaksi bulan tersebut.
-          </p>
         </div>
         <span className="px-3.5 py-1.5 rounded-full bg-cream text-forest font-extrabold text-xs">
           {yearlyTx} Mutasi di Tahun {year}

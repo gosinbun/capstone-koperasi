@@ -31,9 +31,6 @@ export const UsersView: React.FC = () => {
           <h3 className="font-extrabold text-base text-ink">
             Daftar Akun Pengurus Koperasi
           </h3>
-          <p className="text-xs text-muted">
-            Pengaturan hak akses antara Bendahara (Operasional) dan Ketua (Pemantauan).
-          </p>
         </div>
         <button
           type="button"

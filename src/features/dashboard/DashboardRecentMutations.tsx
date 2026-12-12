@@ -21,11 +21,6 @@ export const DashboardRecentMutations: React.FC<DashboardRecentMutationsProps> =
           <h3 className="font-extrabold text-base text-ink">
             Jurnal Mutasi Terakhir
           </h3>
-          <p className="text-xs text-muted">
-            {isKetua
-              ? 'Mode Pemantauan Ketua: Nama individu disamarkan untuk melindungi privasi transaksi anggota.'
-              : 'Seluruh mutasi langsung terkonsolidasi ke Buku Kas dan Bukti Pembayaran.'}
-          </p>
         </div>
         <button
           type="button"

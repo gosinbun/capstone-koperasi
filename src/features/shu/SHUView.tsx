@@ -59,10 +59,6 @@ export const SHUView: React.FC = () => {
             <h3 className="font-extrabold text-base text-ink">
               Rincian 7 Pos Pembagian SHU Resmi Koperasi (RAT)
             </h3>
-            <p className="text-xs text-muted">
-              Mengikuti format tutup buku koperasi (32% Modal, 40% Anggota, 7% Adm, 10% Pengurus,
-              1% Pengawas, 5% PJP, 5% Pendiri).
-            </p>
           </div>
           {isBendahara && (
             <button
@@ -96,10 +92,6 @@ export const SHUView: React.FC = () => {
           <h3 className="font-extrabold text-base text-ink">
             Simulasi Penerimaan SHU Per Anggota
           </h3>
-          <p className="text-xs text-muted">
-            Otomatis menghitung SHU Simpanan Pokok+Wajib (40%), Pengembalian Jasa Pinjaman / PJP
-            (5%), dan Jasa Pendiri (5%).
-          </p>
         </div>
 
         <div className="overflow-x-auto">

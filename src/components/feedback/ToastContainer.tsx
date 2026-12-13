@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { useAppStore } from '../../store/useAppStore';
 
 export const ToastContainer: React.FC = () => {
@@ -13,13 +14,13 @@ export const ToastContainer: React.FC = () => {
     error: 'bg-rose-800 border-rose-300 text-surface',
   };
 
-  return (
-    <div className="fixed top-5 right-5 z-50 space-y-2 pointer-events-none print:hidden">
+  return createPortal(
+    <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] w-full max-w-md px-4 flex flex-col items-center gap-2 pointer-events-none print:hidden">
       {toasts.map((t) => (
         <div
           key={t.id}
           onClick={() => removeToast(t.id)}
-          className={`pointer-events-auto cursor-pointer px-4 py-3 rounded-2xl border-2 shadow-float flex items-start gap-3 max-w-sm fade-in ${
+          className={`pointer-events-auto cursor-pointer w-full px-4 py-3 rounded-2xl border-2 shadow-float flex items-start gap-3 fade-in ${
             colorMap[t.type]
           }`}
         >
@@ -32,6 +33,7 @@ export const ToastContainer: React.FC = () => {
           </div>
         </div>
       ))}
-    </div>
+    </div>,
+    document.body
   );
 };

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { SlideOverDrawer } from '../../components/layout/SlideOverDrawer';
+import { RupiahInput } from '../../components/ui/RupiahInput';
 import { useAppStore } from '../../store/useAppStore';
 import { StubExtendedService } from '../../services/stubExtendedService';
 import { deriveFinancialStatements } from '../../services/financialReportEngine';
@@ -108,7 +109,7 @@ export const SHUFormDrawer: React.FC<SHUFormDrawerProps> = ({ isOpen, onClose })
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="font-bold text-forest uppercase block mb-1">Laba Tahun Lalu (Rp)</label>
-            <input type="number" min={0} value={labaTahunLalu} onChange={(e) => setLabaTahunLalu(Number(e.target.value))} className="w-full px-3 py-2 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
+            <RupiahInput value={labaTahunLalu} onChange={setLabaTahunLalu} className="w-full px-3 py-2 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
           </div>
           <div>
             <label className="font-bold text-forest uppercase block mb-1">Jadwal Pembagian</label>
@@ -124,7 +125,7 @@ export const SHUFormDrawer: React.FC<SHUFormDrawerProps> = ({ isOpen, onClose })
               <span>Ambil dari Laba/Rugi</span>
             </button>
           </div>
-          <input type="number" min={0} value={labaBerjalan} onChange={(e) => setLabaBerjalan(Number(e.target.value))} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
+          <RupiahInput value={labaBerjalan} onChange={setLabaBerjalan} allowNegative className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
         </div>
 
         <div className="p-3.5 rounded-2xl bg-subtle space-y-2.5">

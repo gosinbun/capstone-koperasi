@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { PaymentMethod, SimpananTransaction } from '../../types';
 import { SlideOverDrawer } from '../../components/layout/SlideOverDrawer';
+import { RupiahInput } from '../../components/ui/RupiahInput';
 import { useAppStore } from '../../store/useAppStore';
 import { StubApiService } from '../../services/stubApiService';
 import { StubCorrectionService } from '../../services/stubCorrectionService';
@@ -154,29 +155,29 @@ export const SavingsFormDrawer: React.FC<SavingsFormDrawerProps> = ({
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="font-bold text-forest uppercase block mb-1">Simpanan Pokok (Rp)</label>
-            <input type="number" min={0} value={pokok} onChange={(e) => setPokok(Number(e.target.value))} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
+            <RupiahInput value={pokok} onChange={setPokok} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
           </div>
           <div>
             <label className="font-bold text-forest uppercase block mb-1">Simpanan Wajib (Rp)</label>
-            <input type="number" min={0} value={wajib} onChange={(e) => setWajib(Number(e.target.value))} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
+            <RupiahInput value={wajib} onChange={setWajib} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="font-bold text-forest uppercase block mb-1">Simpanan Sukarela (Rp)</label>
-            <input type="number" min={0} value={sukarela} onChange={(e) => setSukarela(Number(e.target.value))} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
+            <RupiahInput value={sukarela} onChange={setSukarela} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
           </div>
           <div>
             <label className="font-bold text-forest uppercase block mb-1">Bunga Sukarela (Rp)</label>
-            <input type="number" min={0} value={bunga} onChange={(e) => setBunga(Number(e.target.value))} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
+            <RupiahInput value={bunga} onChange={setBunga} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="font-bold text-forest uppercase block mb-1">Iuran Sosial (Rp)</label>
-            <input type="number" min={0} value={sosial} onChange={(e) => setSosial(Number(e.target.value))} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
+            <RupiahInput value={sosial} onChange={setSosial} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
           </div>
           <div>
             <label className="font-bold text-forest uppercase block mb-1">Metode Bayar</label>
@@ -199,11 +200,11 @@ export const SavingsFormDrawer: React.FC<SavingsFormDrawerProps> = ({
             <div className="p-3.5 grid grid-cols-2 gap-3 bg-surface">
               <div>
                 <label className="font-bold text-forest uppercase block mb-1">Simp. Berjangka (Rp)</label>
-                <input type="number" min={0} value={berjangka} onChange={(e) => setBerjangka(Number(e.target.value))} className="w-full px-3 py-2 rounded-xl border border-sage/40 font-mono font-bold text-ink" />
+                <RupiahInput value={berjangka} onChange={setBerjangka} className="w-full px-3 py-2 rounded-xl border border-sage/40 font-mono font-bold text-ink" />
               </div>
               <div>
                 <label className="font-bold text-forest uppercase block mb-1">Titipan Ibu-ibu (Rp)</label>
-                <input type="number" min={0} value={titipanIbu} onChange={(e) => setTitipanIbu(Number(e.target.value))} className="w-full px-3 py-2 rounded-xl border border-sage/40 font-mono font-bold text-ink" />
+                <RupiahInput value={titipanIbu} onChange={setTitipanIbu} className="w-full px-3 py-2 rounded-xl border border-sage/40 font-mono font-bold text-ink" />
               </div>
             </div>
           )}

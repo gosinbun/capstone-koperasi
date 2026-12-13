@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { LoanType } from '../../types';
 import { SlideOverDrawer } from '../../components/layout/SlideOverDrawer';
+import { RupiahInput } from '../../components/ui/RupiahInput';
 import { useAppStore } from '../../store/useAppStore';
 import { StubApiService } from '../../services/stubApiService';
 import { calculateLoanDisbursement } from '../../services/calculationEngine';
@@ -175,11 +176,9 @@ export const LoanFormDrawer: React.FC<LoanFormDrawerProps> = ({ isOpen, onClose 
           <label className="font-bold text-forest uppercase block mb-1">
             Nominal Pokok Pinjaman (Rp)
           </label>
-          <input
-            type="number"
-            min={0}
+          <RupiahInput
             value={nominal}
-            onChange={(e) => setNominal(Number(e.target.value))}
+            onChange={setNominal}
             className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
           />
         </div>

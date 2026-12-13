@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArisanType } from '../../types';
 import { SlideOverDrawer } from '../../components/layout/SlideOverDrawer';
+import { RupiahInput } from '../../components/ui/RupiahInput';
 import { useAppStore } from '../../store/useAppStore';
 import { StubExtendedService } from '../../services/stubExtendedService';
 
@@ -174,10 +175,9 @@ export const ArisanGroupDrawer: React.FC<ArisanGroupDrawerProps> = ({ isOpen, on
                 <label className="font-bold text-forest uppercase block mb-1">
                   Nominal Iuran (Rp)
                 </label>
-                <input
-                  type="number"
+                <RupiahInput
                   value={nominalIuran}
-                  onChange={(e) => setNominalIuran(Number(e.target.value))}
+                  onChange={setNominalIuran}
                   className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
                 />
               </div>
@@ -185,10 +185,9 @@ export const ArisanGroupDrawer: React.FC<ArisanGroupDrawerProps> = ({ isOpen, on
                 <label className="font-bold text-forest uppercase block mb-1">
                   Potongan Admin (Rp)
                 </label>
-                <input
-                  type="number"
+                <RupiahInput
                   value={potonganArisan}
-                  onChange={(e) => setPotonganArisan(Number(e.target.value))}
+                  onChange={setPotonganArisan}
                   className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono text-ink"
                 />
               </div>

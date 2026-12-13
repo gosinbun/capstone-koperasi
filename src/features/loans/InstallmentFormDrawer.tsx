@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AngsuranTransaction } from '../../types';
 import { SlideOverDrawer } from '../../components/layout/SlideOverDrawer';
+import { RupiahInput } from '../../components/ui/RupiahInput';
 import { useAppStore } from '../../store/useAppStore';
 import { StubApiService } from '../../services/stubApiService';
 import { StubCorrectionService } from '../../services/stubCorrectionService';
@@ -164,11 +165,9 @@ export const InstallmentFormDrawer: React.FC<InstallmentFormDrawerProps> = ({
             <label className="font-bold text-forest uppercase block mb-1">
               Angsuran Pokok (Rp)
             </label>
-            <input
-              type="number"
-              min={0}
+            <RupiahInput
               value={pokok}
-              onChange={(e) => setPokok(Number(e.target.value))}
+              onChange={setPokok}
               className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
             />
           </div>
@@ -176,11 +175,9 @@ export const InstallmentFormDrawer: React.FC<InstallmentFormDrawerProps> = ({
             <label className="font-bold text-forest uppercase block mb-1">
               Jasa Bunga (Rp)
             </label>
-            <input
-              type="number"
-              min={0}
+            <RupiahInput
               value={bunga}
-              onChange={(e) => setBunga(Number(e.target.value))}
+              onChange={setBunga}
               className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
             />
           </div>
@@ -190,11 +187,9 @@ export const InstallmentFormDrawer: React.FC<InstallmentFormDrawerProps> = ({
           <label className="font-bold text-forest uppercase block mb-1">
             Denda Keterlambatan (Rp)
           </label>
-          <input
-            type="number"
-            min={0}
+          <RupiahInput
             value={denda}
-            onChange={(e) => setDenda(Number(e.target.value))}
+            onChange={setDenda}
             className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
           />
         </div>

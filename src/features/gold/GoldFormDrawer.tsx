@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { DepositType, TabunganEmasTransaction } from '../../types';
 import { SlideOverDrawer } from '../../components/layout/SlideOverDrawer';
+import { RupiahInput } from '../../components/ui/RupiahInput';
 import { useAppStore } from '../../store/useAppStore';
 import { StubExtendedService } from '../../services/stubExtendedService';
 import { StubCorrectionService } from '../../services/stubCorrectionService';
@@ -186,11 +187,9 @@ export const GoldFormDrawer: React.FC<GoldFormDrawerProps> = ({
               <span>Ambil Harga Live</span>
             </button>
           </div>
-          <input
-            type="number"
-            min={1}
+          <RupiahInput
             value={harga}
-            onChange={(e) => setHarga(Number(e.target.value))}
+            onChange={setHarga}
             className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
           />
         </div>
@@ -200,11 +199,9 @@ export const GoldFormDrawer: React.FC<GoldFormDrawerProps> = ({
             <label className="font-bold text-forest uppercase block mb-1">
               Nilai Konversi (Rp)
             </label>
-            <input
-              type="number"
-              min={0}
+            <RupiahInput
               value={rupiah}
-              onChange={(e) => setRupiah(Number(e.target.value))}
+              onChange={setRupiah}
               className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink"
             />
           </div>

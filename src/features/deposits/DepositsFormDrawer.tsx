@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { DepositFundSource, DepositType, PaymentMethod, TabunganTransaction } from '../../types';
 import { SlideOverDrawer } from '../../components/layout/SlideOverDrawer';
+import { RupiahInput } from '../../components/ui/RupiahInput';
 import { useAppStore } from '../../store/useAppStore';
 import { StubApiService } from '../../services/stubApiService';
 import { StubCorrectionService } from '../../services/stubCorrectionService';
@@ -168,7 +169,7 @@ export const DepositsFormDrawer: React.FC<DepositsFormDrawerProps> = ({
           </div>
           <div>
             <label className="font-bold text-forest uppercase block mb-1">Nominal (Rp)</label>
-            <input type="number" min={0} value={nominal} onChange={(e) => setNominal(Number(e.target.value))} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
+            <RupiahInput value={nominal} onChange={setNominal} className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-mono font-bold text-ink" />
           </div>
         </div>
 

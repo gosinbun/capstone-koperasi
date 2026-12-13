@@ -124,7 +124,7 @@ export const DashboardView: React.FC = () => {
               </button>
             </div>
             <div className="my-3">
-              <p className="text-xs font-semibold text-sage-dark">Total Akumulasi Fisik</p>
+              <p className="text-xs font-semibold text-sage-dark">Total Saldo Setara Emas</p>
               <p className="font-mono font-extrabold text-2xl text-forest num-strict">
                 {formatGram(totalEmasGram)}
               </p>

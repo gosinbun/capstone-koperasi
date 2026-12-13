@@ -81,7 +81,7 @@ export const GoldView: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-surface rounded-3xl p-5 shadow-ambient border border-sage/15">
-          <p className="text-xs font-bold text-muted uppercase">Total Aset Fisik Emas</p>
+          <p className="text-xs font-bold text-muted uppercase">Total Saldo Setara Emas</p>
           <p className="font-mono font-extrabold text-xl text-forest num-strict mt-1">
             {formatGram(goldPerf.totalGram)}
           </p>

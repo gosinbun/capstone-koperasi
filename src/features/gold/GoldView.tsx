@@ -3,7 +3,7 @@ import { Coins, RefreshCw, TrendingUp } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { TabunganEmasTransaction } from '../../types';
 import { calculateGoldPortfolioPerformance } from '../../services/calculationEngine';
-import { formatGram, formatRp } from '../../utils/formatters';
+import { formatGram, formatRp, sortNewestFirst } from '../../utils/formatters';
 import { AuditBadgeButton } from '../../components/ui/AuditBadgeButton';
 import { GoldFormDrawer } from './GoldFormDrawer';
 
@@ -137,7 +137,11 @@ export const GoldView: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-sage/10 text-xs">
-              {tabunganEmas.map((te) => (
+              {sortNewestFirst(
+                tabunganEmas,
+                (te) => te.tanggal_transaksi,
+                (te) => te.id
+              ).map((te) => (
                 <tr key={te.id} className="hover:bg-subtle/60 transition">
                   <td className="py-3.5 px-3">
                     <p className="font-mono font-bold text-forest">{te.id}</p>

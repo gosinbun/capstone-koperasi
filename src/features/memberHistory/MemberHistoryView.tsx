@@ -5,7 +5,7 @@ import {
   getMemberEmasBalance,
   getSimpananRowTotal,
 } from '../../services/calculationEngine';
-import { formatGram, formatRp } from '../../utils/formatters';
+import { formatGram, formatRp, sortNewestFirst } from '../../utils/formatters';
 
 export const MemberHistoryView: React.FC = () => {
   const anggota = useAppStore((s) => s.anggota);
@@ -22,11 +22,25 @@ export const MemberHistoryView: React.FC = () => {
   const selectedMember =
     anggota.find((a) => Number(a.id) === Number(selectedMemberHistoryId)) || anggota[0];
 
-  const simpList = simpanan.filter((x) => Number(x.anggota_id) === Number(selectedMember?.id));
-  const tabList = tabungan.filter((x) => Number(x.anggota_id) === Number(selectedMember?.id));
-  const pinjList = pinjaman.filter((x) => Number(x.anggota_id) === Number(selectedMember?.id));
-  const emasList = tabunganEmas.filter(
-    (x) => Number(x.anggota_id) === Number(selectedMember?.id)
+  const simpList = sortNewestFirst(
+    simpanan.filter((x) => Number(x.anggota_id) === Number(selectedMember?.id)),
+    (s) => s.tanggal_transaksi,
+    (s) => s.id
+  );
+  const tabList = sortNewestFirst(
+    tabungan.filter((x) => Number(x.anggota_id) === Number(selectedMember?.id)),
+    (t) => t.tanggal_transaksi,
+    (t) => t.id
+  );
+  const pinjList = sortNewestFirst(
+    pinjaman.filter((x) => Number(x.anggota_id) === Number(selectedMember?.id)),
+    (p) => p.tanggal_pinjam,
+    (p) => p.id
+  );
+  const emasList = sortNewestFirst(
+    tabunganEmas.filter((x) => Number(x.anggota_id) === Number(selectedMember?.id)),
+    (e) => e.tanggal_transaksi,
+    (e) => e.id
   );
 
   if (!selectedMember) return null;

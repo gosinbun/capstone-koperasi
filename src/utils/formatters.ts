@@ -91,3 +91,21 @@ export function formatMonthPeriod(isoDateOrMonthKey: string): string {
   const monthName = INDONESIAN_MONTH_NAMES[monthIdx] || match[2];
   return `${monthName} ${year}`;
 }
+
+function extractNumericOrder(id: string | number): number {
+  if (typeof id === 'number') return id;
+  const match = /(\d+)$/.exec(id);
+  return match ? parseInt(match[1], 10) : 0;
+}
+
+export function sortNewestFirst<T>(
+  items: T[],
+  getDate: (item: T) => string,
+  getId: (item: T) => string | number
+): T[] {
+  return items.slice().sort((a, b) => {
+    const dateCmp = (getDate(b) || '').localeCompare(getDate(a) || '');
+    if (dateCmp !== 0) return dateCmp;
+    return extractNumericOrder(getId(b)) - extractNumericOrder(getId(a));
+  });
+}

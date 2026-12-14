@@ -40,7 +40,10 @@ export const MonthlyCashbookTable: React.FC<MonthlyCashbookTableProps> = ({
           </thead>
           <tbody className="divide-y divide-sage/10 text-xs">
             {summary && summary.entries.length > 0 ? (
-              summary.entries.map((row) => (
+              summary.entries
+                .slice()
+                .reverse()
+                .map((row) => (
                 <tr key={row.id} className="hover:bg-subtle/60 transition">
                   <td className="py-3 px-3 font-mono text-muted">{row.tanggal}</td>
                   <td className="py-3 px-3 font-mono font-bold text-forest">{row.id}</td>

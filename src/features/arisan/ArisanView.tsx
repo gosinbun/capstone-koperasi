@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Sparkles, UserPlus } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { PembayaranArisan } from '../../types';
-import { formatMonthPeriod, formatRp } from '../../utils/formatters';
+import { formatMonthPeriod, formatRp, sortNewestFirst } from '../../utils/formatters';
 import { StubExtendedService } from '../../services/stubExtendedService';
 import { AuditBadgeButton } from '../../components/ui/AuditBadgeButton';
 import { ArisanPaymentDrawer } from './ArisanPaymentDrawer';
@@ -23,10 +23,13 @@ export const ArisanView: React.FC = () => {
     new Set(pembayaranArisan.map((p) => p.tanggal_bayar.slice(0, 7)))
   ).sort((a, b) => b.localeCompare(a));
   const [selectedPeriod, setSelectedPeriod] = useState<string>(arisanPeriods[0] || 'ALL');
-  const visiblePayments =
+  const visiblePayments = sortNewestFirst(
     selectedPeriod === 'ALL'
       ? pembayaranArisan
-      : pembayaranArisan.filter((p) => p.tanggal_bayar.startsWith(selectedPeriod));
+      : pembayaranArisan.filter((p) => p.tanggal_bayar.startsWith(selectedPeriod)),
+    (p) => p.tanggal_bayar,
+    (p) => p.id
+  );
 
   const getMember = (anggotaId: number) =>
     anggota.find((a) => Number(a.id) === Number(anggotaId)) || {

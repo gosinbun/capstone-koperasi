@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Eye, EyeOff, Search, UserPlus } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { useDebounce } from '../../hooks/useDebounce';
-import { maskNIK } from '../../utils/formatters';
+import { maskNIK, sortNewestFirst } from '../../utils/formatters';
 import { Anggota } from '../../types';
 import { MemberFormDrawer } from './MemberFormDrawer';
 
@@ -18,10 +18,14 @@ export const MembersView: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editingMember, setEditingMember] = useState<Anggota | null>(null);
 
-  const filtered = anggota.filter(
-    (a) =>
-      a.nama_anggota.toLowerCase().includes(debouncedQuery.toLowerCase()) ||
-      a.nomor_anggota.toLowerCase().includes(debouncedQuery.toLowerCase())
+  const filtered = sortNewestFirst(
+    anggota.filter(
+      (a) =>
+        a.nama_anggota.toLowerCase().includes(debouncedQuery.toLowerCase()) ||
+        a.nomor_anggota.toLowerCase().includes(debouncedQuery.toLowerCase())
+    ),
+    (a) => a.tanggal_bergabung,
+    (a) => a.id
   );
 
   const handleOpenAdd = () => {

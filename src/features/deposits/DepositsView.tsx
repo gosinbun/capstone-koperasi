@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { TabunganTransaction } from '../../types';
 import { getMemberAllFundBalance } from '../../services/calculationEngine';
-import { formatMonthPeriod, formatRp } from '../../utils/formatters';
+import { formatMonthPeriod, formatRp, sortNewestFirst } from '../../utils/formatters';
 import { AuditBadgeButton } from '../../components/ui/AuditBadgeButton';
 import { DepositsFormDrawer } from './DepositsFormDrawer';
 
@@ -29,10 +29,13 @@ export const DepositsView: React.FC = () => {
     new Set(tabungan.map((t) => t.tanggal_transaksi.slice(0, 7)))
   ).sort((a, b) => b.localeCompare(a));
 
-  const filteredTabungan =
+  const filteredTabungan = sortNewestFirst(
     selectedPeriod === 'ALL'
       ? tabungan
-      : tabungan.filter((t) => t.tanggal_transaksi.startsWith(selectedPeriod));
+      : tabungan.filter((t) => t.tanggal_transaksi.startsWith(selectedPeriod)),
+    (t) => t.tanggal_transaksi,
+    (t) => t.id
+  );
 
   const getMemberName = (anggotaId: number) => {
     return (

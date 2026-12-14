@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, FilePlus } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { AngsuranTransaction } from '../../types';
-import { formatRp } from '../../utils/formatters';
+import { formatRp, sortNewestFirst } from '../../utils/formatters';
 import { AuditBadgeButton } from '../../components/ui/AuditBadgeButton';
 import { LoanFormDrawer } from './LoanFormDrawer';
 import { InstallmentFormDrawer } from './InstallmentFormDrawer';
@@ -99,7 +99,11 @@ export const LoansView: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-sage/10 text-xs">
-              {pinjaman.map((p) => {
+              {sortNewestFirst(
+                pinjaman,
+                (p) => p.tanggal_pinjam,
+                (p) => p.id
+              ).map((p) => {
                 const badgeCls =
                   p.status === 'Lunas'
                     ? 'bg-emerald-100 text-emerald-800'
@@ -162,7 +166,11 @@ export const LoansView: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-sage/10 text-xs">
-              {angsuran.map((a) => (
+              {sortNewestFirst(
+                angsuran,
+                (a) => a.tanggal_bayar,
+                (a) => a.id
+              ).map((a) => (
                 <tr key={a.id} className="hover:bg-subtle/60 transition">
                   <td className="py-3.5 px-3 font-mono font-bold text-forest">{a.id}</td>
                   <td className="py-3.5 px-3">

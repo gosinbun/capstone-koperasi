@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { UserPlus } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { StubExtendedService } from '../../services/stubExtendedService';
+import { sortNewestFirst } from '../../utils/formatters';
 import { UserFormDrawer } from './UserFormDrawer';
 
 export const UsersView: React.FC = () => {
@@ -56,7 +57,11 @@ export const UsersView: React.FC = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-sage/10 text-xs">
-            {users.map((u) => {
+            {sortNewestFirst(
+              users,
+              (u) => u.created_at,
+              (u) => u.id
+            ).map((u) => {
               const isSelf = u.id === currentUser.id;
               return (
                 <tr key={u.id} className="hover:bg-subtle/60 transition">

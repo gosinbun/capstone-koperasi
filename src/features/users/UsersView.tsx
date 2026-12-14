@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { UserPlus } from 'lucide-react';
+import { Trash2, UserPlus } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { StubExtendedService } from '../../services/stubExtendedService';
 import { sortNewestFirst } from '../../utils/formatters';
@@ -23,6 +23,15 @@ export const UsersView: React.FC = () => {
       `Akun ${res.data?.username} kini berstatus ${res.data?.status}.`,
       'success'
     );
+  };
+
+  const handleDeleteUser = async (userId: number) => {
+    const res = await StubExtendedService.deleteUser(userId);
+    if (!res.success) {
+      showToast('Penghapusan Ditolak', res.message, 'error');
+      return;
+    }
+    showToast('Akun Dihapus', res.message, 'success');
   };
 
   return (
@@ -63,6 +72,17 @@ export const UsersView: React.FC = () => {
               (u) => u.id
             ).map((u) => {
               const isSelf = u.id === currentUser.id;
+              const sameRoleUsers = users.filter((item) => item.role === u.role);
+              const activeSameRoleUsers = sameRoleUsers.filter((item) => item.status === 'Aktif');
+              const isLastRoleGuard =
+                sameRoleUsers.length <= 1 ||
+                (u.status === 'Aktif' && activeSameRoleUsers.length <= 1);
+              const deleteDisabled = isSelf || isLastRoleGuard;
+              const deleteReason = isSelf
+                ? 'Akun yang sedang login tidak dapat dihapus'
+                : isLastRoleGuard
+                  ? `Minimal harus tersisa 1 akun ${u.role} aktif`
+                  : `Hapus akun ${u.nama}`;
               return (
                 <tr key={u.id} className="hover:bg-subtle/60 transition">
                   <td className="py-3.5 px-3 font-mono font-bold">#{u.id}</td>
@@ -92,18 +112,30 @@ export const UsersView: React.FC = () => {
                   </td>
                   <td className="py-3.5 px-3 font-mono text-muted">{u.created_at}</td>
                   <td className="py-3.5 px-3 text-right">
-                    <button
-                      type="button"
-                      disabled={isSelf}
-                      onClick={() => handleToggleStatus(u.id)}
-                      className="px-3 py-1 rounded-full bg-subtle hover:bg-gold disabled:opacity-40 text-forest font-bold text-[11px] transition"
-                    >
-                      {isSelf
-                        ? 'Sedang Aktif'
-                        : u.status === 'Aktif'
-                          ? 'Nonaktifkan'
-                          : 'Aktifkan'}
-                    </button>
+                    <div className="inline-flex items-center justify-end gap-1.5">
+                      <button
+                        type="button"
+                        disabled={isSelf}
+                        onClick={() => handleToggleStatus(u.id)}
+                        className="px-3 py-1 rounded-full bg-subtle hover:bg-gold disabled:opacity-40 text-forest font-bold text-[11px] transition"
+                      >
+                        {isSelf
+                          ? 'Sedang Aktif'
+                          : u.status === 'Aktif'
+                            ? 'Nonaktifkan'
+                            : 'Aktifkan'}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={deleteDisabled}
+                        onClick={() => handleDeleteUser(u.id)}
+                        title={deleteReason}
+                        className="px-3 py-1 rounded-full bg-rose-50 hover:bg-rose-700 hover:text-surface disabled:opacity-35 disabled:hover:bg-rose-50 disabled:hover:text-rose-700 text-rose-700 font-bold text-[11px] inline-flex items-center gap-1 transition"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                        <span>Hapus</span>
+                      </button>
+                    </div>
                   </td>
                 </tr>
               );

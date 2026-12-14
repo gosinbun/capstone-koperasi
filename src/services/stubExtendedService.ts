@@ -294,6 +294,23 @@ export const StubExtendedService = {
         null
       );
     }
+    const target = store.users.find((u) => u.id === userId);
+    if (!target) {
+      return buildResponse<User>(false, 404, 'Akun pengurus tidak ditemukan.', null);
+    }
+    if (target.status === 'Aktif') {
+      const activeSameRole = store.users.filter(
+        (u) => u.role === target.role && u.status === 'Aktif'
+      );
+      if (activeSameRole.length <= 1) {
+        return buildResponse<User>(
+          false,
+          422,
+          `Minimal harus tersisa 1 akun ${target.role} yang aktif.`,
+          null
+        );
+      }
+    }
     let updated: User | null = null;
     const nextUsers = store.users.map((u) => {
       if (u.id !== userId) return u;
@@ -302,5 +319,50 @@ export const StubExtendedService = {
     });
     store.updateStoreData({ users: nextUsers });
     return buildResponse<User>(true, 200, 'Status akun pengurus diperbarui.', updated);
+  },
+
+  async deleteUser(userId: number): Promise<ApiResponse<User>> {
+    const store = useAppStore.getState();
+    const target = store.users.find((u) => u.id === userId);
+    if (!target) {
+      return buildResponse<User>(false, 404, 'Akun pengurus tidak ditemukan.', null);
+    }
+    if (store.currentUser.id === userId) {
+      return buildResponse<User>(
+        false,
+        422,
+        'Tidak dapat menghapus akun yang sedang aktif login.',
+        null
+      );
+    }
+    const sameRoleTotal = store.users.filter((u) => u.role === target.role);
+    if (sameRoleTotal.length <= 1) {
+      return buildResponse<User>(
+        false,
+        422,
+        `Penghapusan ditolak: minimal harus tersisa 1 akun ${target.role}.`,
+        null
+      );
+    }
+    if (target.status === 'Aktif') {
+      const sameRoleActive = sameRoleTotal.filter((u) => u.status === 'Aktif');
+      if (sameRoleActive.length <= 1) {
+        return buildResponse<User>(
+          false,
+          422,
+          `Penghapusan ditolak: minimal harus tersisa 1 akun ${target.role} yang aktif.`,
+          null
+        );
+      }
+    }
+    store.updateStoreData({
+      users: store.users.filter((u) => u.id !== userId),
+    });
+    return buildResponse<User>(
+      true,
+      200,
+      `Akun ${target.nama} (${target.role}) berhasil dihapus.`,
+      target
+    );
   },
 };

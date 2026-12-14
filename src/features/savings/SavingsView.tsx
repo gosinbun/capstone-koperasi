@@ -19,10 +19,21 @@ export const SavingsView: React.FC = () => {
     new Set(simpanan.map((s) => s.tanggal_transaksi.slice(0, 7)))
   ).sort((a, b) => b.localeCompare(a));
   const [selectedPeriod, setSelectedPeriod] = useState<string>(availablePeriods[0] || 'ALL');
-  const visibleSimpanan =
+  const getTxSeq = (id: string) => {
+    const match = id.match(/(\d+)$/);
+    return match ? parseInt(match[1], 10) : 0;
+  };
+  const visibleSimpanan = (
     selectedPeriod === 'ALL'
       ? simpanan
-      : simpanan.filter((s) => s.tanggal_transaksi.startsWith(selectedPeriod));
+      : simpanan.filter((s) => s.tanggal_transaksi.startsWith(selectedPeriod))
+  )
+    .slice()
+    .sort((a, b) => {
+      const dateCmp = b.tanggal_transaksi.localeCompare(a.tanggal_transaksi);
+      if (dateCmp !== 0) return dateCmp;
+      return getTxSeq(b.id) - getTxSeq(a.id);
+    });
 
   const totPokok = simpanan.reduce((s, x) => s + Number(x.simpanan_pokok), 0);
   const totWajib = simpanan.reduce((s, x) => s + Number(x.simpanan_wajib), 0);

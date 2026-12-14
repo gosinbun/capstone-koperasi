@@ -52,7 +52,18 @@ export const ArisanView: React.FC = () => {
     <div className="space-y-6 fade-in">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {arisan.map((g) => {
-          const peserta = pesertaArisan.filter((p) => Number(p.arisan_id) === Number(g.id));
+          const peserta = pesertaArisan
+            .filter((p) => Number(p.arisan_id) === Number(g.id))
+            .slice()
+            .sort((a, b) => {
+              const aWin = a.status === 'Pemenang' ? 0 : 1;
+              const bWin = b.status === 'Pemenang' ? 0 : 1;
+              if (aWin !== bWin) return aWin - bWin;
+              if (aWin === 0 && bWin === 0) {
+                return Number(a.urutan_pemenang || 0) - Number(b.urutan_pemenang || 0);
+              }
+              return a.id - b.id;
+            });
           const isEmas = g.jenis_arisan === 'Emas';
           const totalPoolPutaran = peserta.length * Number(g.nominal_iuran);
           const danaBersihPemenang = Math.max(0, totalPoolPutaran - Number(g.potongan_arisan));

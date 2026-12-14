@@ -128,7 +128,7 @@ export const MembersView: React.FC = () => {
                         onClick={() => selectMemberHistory(a.id)}
                         className="px-3 py-1.5 rounded-full bg-subtle hover:bg-gold text-forest font-bold text-[11px] transition"
                       >
-                        Riwayat 360°
+                        Riwayat
                       </button>
                       <button
                         type="button"

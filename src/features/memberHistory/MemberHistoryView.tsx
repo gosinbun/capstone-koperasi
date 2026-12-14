@@ -50,7 +50,7 @@ export const MemberHistoryView: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-sage/20">
         <div>
           <h3 className="font-extrabold text-lg text-forest">
-            Pilih Anggota untuk Melihat Riwayat 360°
+            Pilih Anggota untuk Melihat Riwayat
           </h3>
         </div>
         <select

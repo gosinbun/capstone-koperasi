@@ -201,7 +201,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
     if (notify) {
       if (result.isLive) {
         get().showToast(
-          'Harga Emas Real-Time Diperbarui',
+          'Harga Emas Diperbarui',
           `Harga acuan saat ini: ${formatRp(result.pricePerGramIdr)} / gram (${result.source}).`,
           'success'
         );

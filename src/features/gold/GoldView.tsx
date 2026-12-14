@@ -63,7 +63,7 @@ export const GoldView: React.FC = () => {
             <RefreshCw
               className={`w-4 h-4 ${goldPriceStatus === 'loading' ? 'animate-spin' : ''}`}
             />
-            <span>Perbarui Harga Live</span>
+            <span>Perbarui Harga</span>
           </button>
           <button
             type="button"
@@ -90,7 +90,7 @@ export const GoldView: React.FC = () => {
           </p>
         </div>
         <div className="bg-surface rounded-3xl p-5 shadow-ambient border border-sage/15">
-          <p className="text-xs font-bold text-muted uppercase">Valuasi Pasar Saat Ini (Live)</p>
+          <p className="text-xs font-bold text-muted uppercase">Nilai Pasar Saat Ini</p>
           <p className="font-mono font-extrabold text-xl text-forest num-strict mt-1">
             {formatRp(goldPerf.currentMarketValue)}
           </p>

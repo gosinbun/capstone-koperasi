@@ -14,7 +14,7 @@ import { CooperativeHealthCard } from './CooperativeHealthCard';
 
 export const DashboardView: React.FC = () => {
   const storeState = useAppStore();
-  const { currentUser, saldoAwalKas, hargaEmasPerGram, goldPriceStatus, shu_meta: shuMeta, navigateTo } = storeState;
+  const { currentUser, saldoAwalKas, hargaEmasPerGram, shu_meta: shuMeta, navigateTo } = storeState;
   const [chartRange, setChartRange] = useState<'semester1' | 'fullYear'>('semester1');
   const { ledger, posisiKasAkhir, totalSimpanan, totalTabungan, totalPiutangPokok, totalEmasGram, anggotaAktif } = useSingleEntryLedger();
 
@@ -132,7 +132,7 @@ export const DashboardView: React.FC = () => {
                 ≈ {formatRp(totalEmasGram * hargaEmasPerGram)}
               </p>
               <p className="text-[11px] font-mono text-sage-dark num-strict mt-0.5">
-                @ {formatRp(hargaEmasPerGram)}/gr ({goldPriceStatus === 'live' ? 'Live' : 'Acuan'})
+                @ {formatRp(hargaEmasPerGram)}/gr
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2 pt-2">

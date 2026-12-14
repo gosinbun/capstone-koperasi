@@ -184,7 +184,7 @@ export const GoldFormDrawer: React.FC<GoldFormDrawerProps> = ({
               <RefreshCw
                 className={`w-3 h-3 ${goldPriceStatus === 'loading' ? 'animate-spin' : ''}`}
               />
-              <span>Ambil Harga Live</span>
+              <span>Ambil Harga Pasar</span>
             </button>
           </div>
           <RupiahInput

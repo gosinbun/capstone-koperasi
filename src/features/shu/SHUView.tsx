@@ -90,7 +90,7 @@ export const SHUView: React.FC = () => {
       <div className="bg-surface rounded-3xl p-6 shadow-ambient border border-sage/15 space-y-4">
         <div>
           <h3 className="font-extrabold text-base text-ink">
-            Simulasi Penerimaan SHU Per Anggota
+            Rincian Penerimaan SHU Per Anggota
           </h3>
         </div>
 

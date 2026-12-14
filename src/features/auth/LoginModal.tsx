@@ -66,7 +66,7 @@ export const LoginModal: React.FC = () => {
         </div>
 
         <p className="text-sm text-muted mb-6">
-          Sistem Informasi Terpusat Koperasi Maju Bersama. Silakan masuk sesuai peran pengurus.
+          Sistem Informasi Koperasi Maju Bersama. Silakan masuk sesuai peran pengurus.
         </p>
 
         <div className="grid grid-cols-2 gap-3 mb-5">
@@ -80,7 +80,7 @@ export const LoginModal: React.FC = () => {
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-forest uppercase">Aktor Operasional</span>
+              <span className="text-xs font-bold text-forest uppercase">Pengelola</span>
               <ShieldCheck className="w-4 h-4 text-forest" />
             </div>
             <p className="font-bold text-sm text-ink mt-1">Bendahara</p>
@@ -97,7 +97,7 @@ export const LoginModal: React.FC = () => {
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-sage-dark uppercase">Aktor Eksekutif</span>
+              <span className="text-xs font-bold text-sage-dark uppercase">Pengawas</span>
               <Eye className="w-4 h-4 text-sage-dark" />
             </div>
             <p className="font-bold text-sm text-ink mt-1">Ketua Koperasi</p>

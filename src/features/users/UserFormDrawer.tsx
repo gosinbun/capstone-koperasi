@@ -89,8 +89,8 @@ export const UserFormDrawer: React.FC<UserFormDrawerProps> = ({ isOpen, onClose 
             onChange={(e) => setRole(e.target.value as UserRole)}
             className="w-full px-4 py-2.5 rounded-2xl border border-sage/40 font-bold text-ink bg-surface"
           >
-            <option value="Bendahara">Bendahara (Operasional Penuh)</option>
-            <option value="Ketua">Ketua (Monitoring Eksekutif)</option>
+            <option value="Bendahara">Bendahara (Akses Penuh)</option>
+            <option value="Ketua">Ketua (Hanya Lihat)</option>
           </select>
         </div>
       </div>

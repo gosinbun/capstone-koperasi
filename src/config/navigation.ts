@@ -15,7 +15,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
     label: 'Dashboard',
     group: 'Utama',
     roles: ['Bendahara', 'Ketua'],
-    title: 'Dashboard Eksekutif & Operasional',
+    title: 'Dashboard',
     subtitle: 'Ringkasan posisi kas, simpanan, tabungan, pinjaman, arisan, emas & SHU.',
   },
   {
@@ -24,15 +24,15 @@ export const NAV_ITEMS: NavItemConfig[] = [
     group: 'Utama',
     roles: ['Bendahara'],
     title: 'Manajemen Master Data Anggota',
-    subtitle: 'Pengelolaan profil anggota terpusat dengan perlindungan privasi NIK.',
+    subtitle: 'Pengelolaan profil anggota dengan perlindungan privasi NIK.',
   },
   {
     id: 'riwayat',
     label: 'Pencarian & Riwayat',
     group: 'Utama',
     roles: ['Bendahara', 'Ketua'],
-    title: 'Pencarian & Riwayat 360° Anggota',
-    subtitle: 'Penelusuran terpadu seluruh rekam jejak simpanan, tabungan, pinjaman, arisan & emas per anggota.',
+    title: 'Pencarian & Riwayat Anggota',
+    subtitle: 'Penelusuran seluruh rekam jejak simpanan, tabungan, pinjaman, arisan & emas per anggota.',
   },
   {
     id: 'simpanan',

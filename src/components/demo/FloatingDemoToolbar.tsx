@@ -58,7 +58,7 @@ export const FloatingDemoToolbar: React.FC = () => {
               setUIStateMode(e.target.value as UIStateMode);
               setIsSelectOpen(false);
             }}
-            className="px-2.5 py-1.5 rounded-full bg-forest-light text-cream font-semibold border border-gold/40 focus:outline-none text-[11px]"
+            className="select-dark px-2.5 py-1.5 rounded-full bg-forest-light text-cream font-semibold border border-gold/40 focus:outline-none text-[11px]"
           >
             <option value="normal">Tampilan: Normal</option>
             <option value="loading">Tampilan: Memuat Data</option>

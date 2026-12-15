@@ -1,22 +1,56 @@
-import React, { useState } from 'react';
-import { UserRole } from '../../types';
+import React, { useEffect, useState } from 'react';
+import { User, UserRole } from '../../types';
 import { SlideOverDrawer } from '../../components/layout/SlideOverDrawer';
 import { useAppStore } from '../../store/useAppStore';
 import { StubExtendedService } from '../../services/stubExtendedService';
 
 interface UserFormDrawerProps {
   isOpen: boolean;
+  editingUser: User | null;
   onClose: () => void;
 }
 
-export const UserFormDrawer: React.FC<UserFormDrawerProps> = ({ isOpen, onClose }) => {
+export const UserFormDrawer: React.FC<UserFormDrawerProps> = ({
+  isOpen,
+  editingUser,
+  onClose,
+}) => {
   const showToast = useAppStore((s) => s.showToast);
 
   const [username, setUsername] = useState('');
   const [nama, setNama] = useState('');
   const [role, setRole] = useState<UserRole>('Bendahara');
 
+  useEffect(() => {
+    if (!isOpen) return;
+    if (editingUser) {
+      setUsername(editingUser.username);
+      setNama(editingUser.nama);
+      setRole(editingUser.role);
+    } else {
+      setUsername('');
+      setNama('');
+      setRole('Bendahara');
+    }
+  }, [isOpen, editingUser]);
+
   const handleSave = async () => {
+    if (editingUser) {
+      const res = await StubExtendedService.updateUser({
+        id: editingUser.id,
+        username,
+        nama,
+        role,
+      });
+      if (!res.success) {
+        showToast('Perubahan Ditolak', res.message, 'error');
+        return;
+      }
+      showToast('Akun Pengurus Diperbarui', res.message, 'success');
+      onClose();
+      return;
+    }
+
     const res = await StubExtendedService.createUser({
       username,
       nama,
@@ -35,8 +69,8 @@ export const UserFormDrawer: React.FC<UserFormDrawerProps> = ({ isOpen, onClose 
   return (
     <SlideOverDrawer
       isOpen={isOpen}
-      tag="Akun Pengurus"
-      title="Tambah Akun Pengurus Baru"
+      tag={editingUser ? 'Edit Akun Pengurus' : 'Akun Pengurus'}
+      title={editingUser ? `Edit Pengurus: ${editingUser.nama}` : 'Tambah Akun Pengurus Baru'}
       onClose={onClose}
       footer={
         <>
@@ -52,7 +86,7 @@ export const UserFormDrawer: React.FC<UserFormDrawerProps> = ({ isOpen, onClose 
             onClick={handleSave}
             className="px-6 py-2.5 rounded-full bg-forest hover:bg-forest-hover text-gold text-xs font-bold transition"
           >
-            Simpan Akun
+            {editingUser ? 'Simpan Perubahan' : 'Simpan Akun'}
           </button>
         </>
       }

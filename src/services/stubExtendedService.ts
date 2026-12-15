@@ -284,6 +284,69 @@ export const StubExtendedService = {
     return buildResponse(true, 201, `Akun pengurus ${cleanUname} telah aktif.`, newUser);
   },
 
+  async updateUser(payload: {
+    id: number;
+    username: string;
+    nama: string;
+    role: User['role'];
+  }): Promise<ApiResponse<User>> {
+    const store = useAppStore.getState();
+    const target = store.users.find((u) => u.id === payload.id);
+    if (!target) {
+      return buildResponse<User>(false, 404, 'Akun pengurus tidak ditemukan.', null);
+    }
+    const cleanUname = payload.username.trim().toLowerCase();
+    const cleanNama = payload.nama.trim();
+    if (!cleanUname || !cleanNama) {
+      return buildResponse<User>(false, 422, 'Username dan nama pengurus wajib diisi.', null);
+    }
+    if (store.users.some((u) => u.id !== payload.id && u.username.toLowerCase() === cleanUname)) {
+      return buildResponse<User>(false, 409, 'Username sudah digunakan oleh akun lain.', null);
+    }
+    if (target.role !== payload.role) {
+      if (store.currentUser.id === target.id) {
+        return buildResponse<User>(
+          false,
+          422,
+          'Tidak dapat mengubah peran akun yang sedang aktif login.',
+          null
+        );
+      }
+      const sameRoleTotal = store.users.filter((u) => u.role === target.role);
+      if (sameRoleTotal.length <= 1) {
+        return buildResponse<User>(
+          false,
+          422,
+          `Perubahan peran ditolak: minimal harus tersisa 1 akun ${target.role}.`,
+          null
+        );
+      }
+      if (target.status === 'Aktif') {
+        const sameRoleActive = sameRoleTotal.filter((u) => u.status === 'Aktif');
+        if (sameRoleActive.length <= 1) {
+          return buildResponse<User>(
+            false,
+            422,
+            `Perubahan peran ditolak: minimal harus tersisa 1 akun ${target.role} yang aktif.`,
+            null
+          );
+        }
+      }
+    }
+
+    const updatedUser: User = {
+      ...target,
+      username: cleanUname,
+      nama: cleanNama,
+      role: payload.role,
+    };
+    const nextUsers = store.users.map((u) => (u.id === payload.id ? updatedUser : u));
+    const nextCurrentUser =
+      store.currentUser.id === payload.id ? updatedUser : store.currentUser;
+    store.updateStoreData({ users: nextUsers, currentUser: nextCurrentUser });
+    return buildResponse(true, 200, `Data akun ${cleanNama} berhasil diperbarui.`, updatedUser);
+  },
+
   async toggleUserStatus(userId: number): Promise<ApiResponse<User>> {
     const store = useAppStore.getState();
     if (store.currentUser.id === userId) {
